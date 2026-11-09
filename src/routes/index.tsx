@@ -1,23 +1,73 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { CallToAction } from "@/components/home/CallToAction";
+import { Categories } from "@/components/home/Categories";
+import { FeaturedProperties } from "@/components/home/FeaturedProperties";
+import { Hero } from "@/components/home/Hero";
+import { HowItWorks } from "@/components/home/HowItWorks";
+import { TrustSection } from "@/components/home/TrustSection";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import type { ListingCategory, ListingFilters } from "@/lib/listings";
+
+const TITLE = "AbiaHome — Find. Verify. Move in. | Property in Abia State";
+const DESCRIPTION =
+  "Find homes for rent, commercial spaces, houses and land for sale across Abia State — starting in Umuahia and expanding to Aba.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+function scrollToFeatured() {
+  requestAnimationFrame(() =>
+    document.getElementById("featured")?.scrollIntoView({ behavior: "smooth" }),
+  );
+}
+
 function Index() {
+  const [filters, setFilters] = useState<ListingFilters>({ category: "all", city: "all" });
+  // Bumping the key resets the search form when filters are cleared or set elsewhere.
+  const [searchKey, setSearchKey] = useState(0);
+
+  const search = (next: ListingFilters) => {
+    setFilters(next);
+    scrollToFeatured();
+  };
+
+  const selectCategory = (category: ListingCategory) => {
+    setFilters((f) => ({ ...f, category }));
+    setSearchKey((k) => k + 1);
+    scrollToFeatured();
+  };
+
+  const clear = () => {
+    setFilters({ category: "all", city: "all" });
+    setSearchKey((k) => k + 1);
+  };
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background">
+      <SiteHeader />
+      <main>
+        <Hero searchKey={searchKey} filters={filters} onSearch={search} />
+        <Categories onSelect={selectCategory} />
+        <FeaturedProperties filters={filters} onClear={clear} />
+        <HowItWorks />
+        <TrustSection />
+        <CallToAction />
+      </main>
+      <SiteFooter />
     </div>
   );
 }
