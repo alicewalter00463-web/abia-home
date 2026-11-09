@@ -27,8 +27,10 @@ export function PropertySearch({
   initial: ListingFilters;
   onSearch: (filters: ListingFilters) => void;
 }) {
-  const [category, setCategory] = useState<ListingFilters["category"]>(initial.category ?? "all");
-  const [city, setCity] = useState<ListingFilters["city"]>(initial.city ?? "all");
+  const [category, setCategory] = useState<NonNullable<ListingFilters["category"]>>(
+    initial.category ?? "all",
+  );
+  const [city, setCity] = useState<NonNullable<ListingFilters["city"]>>(initial.city ?? "all");
   const [query, setQuery] = useState(initial.query ?? "");
 
   const submit = (e: FormEvent) => {
@@ -82,7 +84,7 @@ export function PropertySearch({
           />
         </label>
 
-        <Select value={city} onValueChange={(v) => setCity(v as ListingFilters["city"])}>
+        <Select value={city} onValueChange={(v) => setCity(v as NonNullable<ListingFilters["city"]>)}>
           <SelectTrigger
             aria-label="City"
             className="h-14 rounded-2xl border-0 bg-secondary px-4 text-[0.95rem] shadow-none"
