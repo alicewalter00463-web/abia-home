@@ -30,7 +30,7 @@ Each stage is one database change. I run it, check it, and report back before st
   - If an owner edits an approved listing, it goes back to pending.
   - A listing can only use a WhatsApp number that belongs to its owner.
   - Suspended accounts can't create or submit listings.
-- **listing_images**: several photos per listing, with order and a cover photo. These live in a public **listing-photos** storage area. Owners can only upload into their own folder. The public sees photos of approved listings only.
+- **listing_images**: several photos per listing, with order and a cover photo. These live in a **private listing-photos** storage area with no public links at all. Owners can only upload into, and view, their own folder. Admins can view all. Visitors get short-lived links, and only for photos of approved listings. Once a listing is unpublished, no new links can be made, and existing links expire within minutes.
 
 ## Stage 4: Verification requests and private documents
 - **verification_requests**: identity, proof of ownership, agent licence, WhatsApp number or site visit, for either a person or a listing.
