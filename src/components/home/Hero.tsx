@@ -4,9 +4,11 @@ import type { ListingFilters } from "@/lib/listings";
 import { PropertySearch } from "./PropertySearch";
 
 export function Hero({
+  searchKey,
   filters,
   onSearch,
 }: {
+  searchKey: number;
   filters: ListingFilters;
   onSearch: (filters: ListingFilters) => void;
 }) {
@@ -45,7 +47,7 @@ export function Hero({
 
       <div className="container-page relative z-10 -mt-28 sm:-mt-32">
         <div className="mx-auto max-w-4xl animate-rise" style={{ animationDelay: "360ms" }}>
-          <PropertySearch initial={filters} onSearch={onSearch} />
+          <PropertySearch key={searchKey} initial={filters} onSearch={onSearch} />
         </div>
       </div>
     </section>

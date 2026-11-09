@@ -60,7 +60,7 @@ function Index() {
     <div className="min-h-screen bg-background">
       <SiteHeader />
       <main>
-        <Hero key={searchKey} filters={filters} onSearch={search} />
+        <Hero searchKey={searchKey} filters={filters} onSearch={search} />
         <Categories onSelect={selectCategory} />
         <FeaturedProperties filters={filters} onClear={clear} />
         <HowItWorks />
