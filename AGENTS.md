@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Homepage sections live in `src/components/home/`, shared chrome (header, footer, nav links, Reveal) in `src/components/site/`; keeps the route file a thin composition.
+- Listing types and pure filter/format helpers live in `src/lib/listings.ts`, sample data in `src/data/demo-listings.ts`; swapping in real data later only replaces the data source.
+- Brand colours are semantic tokens in `src/styles.css` (`forest`, `ivory`, `terracotta`, `gold`, `charcoal`, `on-dark`); components never use raw colour values.
