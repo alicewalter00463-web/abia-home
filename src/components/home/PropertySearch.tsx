@@ -87,10 +87,10 @@ export function PropertySearch({
         <Select value={city} onValueChange={(v) => setCity(v as NonNullable<ListingFilters["city"]>)}>
           <SelectTrigger
             aria-label="City"
-            className="h-14 rounded-2xl border-0 bg-secondary px-4 text-[0.95rem] shadow-none"
+            className="h-14 gap-3 rounded-2xl border-0 bg-secondary px-4 text-[0.95rem] text-charcoal shadow-none"
           >
-            <span className="flex items-center gap-3">
-              <MapPin className="size-5 text-gold" />
+            <MapPin className="size-5 shrink-0 text-gold" />
+            <span className="flex-1 text-left">
               <SelectValue placeholder="City" />
             </span>
           </SelectTrigger>

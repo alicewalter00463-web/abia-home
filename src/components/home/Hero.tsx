@@ -26,7 +26,7 @@ export function Hero({
         <div className="absolute inset-0 -z-10 bg-hero-scrim" aria-hidden="true" />
 
         <div className="container-page">
-          <p className="eyebrow animate-rise text-gold">Abia State · Umuahia, then Aba</p>
+          <p className="eyebrow animate-rise text-gold">Abia State, Nigeria</p>
           <h1
             className="mt-5 max-w-3xl animate-rise text-[2.75rem] leading-[1.02] font-medium text-on-dark sm:text-6xl lg:text-7xl"
             style={{ animationDelay: "120ms" }}
