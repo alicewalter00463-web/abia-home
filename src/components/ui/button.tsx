@@ -16,11 +16,22 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        terracotta:
+          "bg-terracotta text-on-dark shadow-soft hover:brightness-110 hover:-translate-y-0.5 transition-all",
+        forest:
+          "bg-forest text-on-dark shadow-soft hover:bg-forest-deep hover:-translate-y-0.5 transition-all",
+        gold: "bg-gold text-charcoal shadow-soft hover:brightness-105 hover:-translate-y-0.5 transition-all",
+        "outline-light":
+          "border border-on-dark/40 bg-on-dark/5 text-on-dark backdrop-blur-sm hover:bg-on-dark/15 transition-all",
+        "outline-forest":
+          "border border-forest/30 text-forest hover:bg-forest hover:text-on-dark transition-all",
       },
       size: {
         default: "h-9 px-4 py-2",
         sm: "h-8 rounded-md px-3 text-xs",
         lg: "h-10 rounded-md px-8",
+        xl: "h-13 rounded-full px-7 text-[0.95rem] font-semibold tracking-wide",
+        pill: "h-11 rounded-full px-5 font-semibold",
         icon: "h-9 w-9",
       },
     },
