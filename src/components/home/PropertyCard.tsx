@@ -49,7 +49,8 @@ export function PropertyCard({ listing }: { listing: Listing }) {
           )}
         </ul>
 
-        <div className="mt-auto flex items-end justify-between border-t border-border pt-4 mt-5">
+        <div className="flex-1" />
+        <div className="mt-5 flex items-end justify-between border-t border-border pt-4">
           <p className="font-display text-2xl font-medium text-forest">
             {formatNaira(listing.price)}
             {listing.pricePeriod && (
