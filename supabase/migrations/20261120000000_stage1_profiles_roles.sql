@@ -84,7 +84,7 @@ language sql
 stable
 security definer
 set search_path = public, pg_temp
-as $
+as $ 
   select auth.uid() is not null
     and public.has_role(auth.uid(), 'admin'::public.app_role)
     and not public.is_suspended(auth.uid());
@@ -97,7 +97,7 @@ create or replace function public.current_user_has_role(_role public.app_role)
 returns boolean
 language sql stable security definer
 set search_path = public, pg_temp
-as $
+as $ 
   select auth.uid() is not null
     and exists (select 1 from public.user_roles ur
                 where ur.user_id = auth.uid() and ur.role = _role);
@@ -107,7 +107,7 @@ create or replace function public.current_user_is_suspended()
 returns boolean
 language sql stable security definer
 set search_path = public, pg_temp
-as $
+as $ 
   select coalesce((select p.is_suspended from public.profiles p
                    where p.id = auth.uid()), false);
 $;
