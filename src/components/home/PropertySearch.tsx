@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { MapPin, Search } from "lucide-react";
+import { MapPin, Search, SlidersHorizontal } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -32,10 +32,12 @@ export function PropertySearch({
   );
   const [city, setCity] = useState<NonNullable<ListingFilters["city"]>>(initial.city ?? "all");
   const [query, setQuery] = useState(initial.query ?? "");
+  const [bedrooms, setBedrooms] = useState<"all" | number>(initial.bedrooms ?? "all");
+  const [maxPrice, setMaxPrice] = useState<"all" | number>(initial.maxPrice ?? "all");
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    onSearch({ category, city, query });
+    onSearch({ category, city, query, bedrooms, maxPrice });
   };
 
   return (
@@ -107,6 +109,38 @@ export function PropertySearch({
         <Button type="submit" variant="terracotta" className="h-14 rounded-2xl px-8 text-base font-semibold">
           <Search /> Search
         </Button>
+      </div>
+
+      <div className="mt-3 grid gap-2 border-t border-border/70 pt-3 sm:grid-cols-[1fr_1fr_auto]">
+        <label className="flex min-h-12 items-center gap-3 rounded-xl bg-secondary px-4 text-sm text-charcoal">
+          <span className="shrink-0 text-muted-foreground">Bedrooms</span>
+          <select value={bedrooms} onChange={(e) => setBedrooms(e.target.value === "all" ? "all" : Number(e.target.value) as 1 | 2 | 3 | 4 | 5)} className="min-w-0 flex-1 bg-transparent text-right outline-none">
+            <option value="all">Any</option>
+            <option value="1">1 bedroom</option>
+            <option value="2">2 bedrooms</option>
+            <option value="3">3 bedrooms</option>
+            <option value="4">4 bedrooms</option>
+            <option value="5">5+ bedrooms</option>
+          </select>
+        </label>
+        <label className="flex min-h-12 items-center gap-3 rounded-xl bg-secondary px-4 text-sm text-charcoal">
+          <span className="shrink-0 text-muted-foreground">Max budget</span>
+          <select value={maxPrice} onChange={(e) => setMaxPrice(e.target.value === "all" ? "all" : Number(e.target.value))} className="min-w-0 flex-1 bg-transparent text-right outline-none">
+            <option value="all">Any budget</option>
+            <option value="1000000">₦1 million</option>
+            <option value="2000000">₦2 million</option>
+            <option value="5000000">₦5 million</option>
+            <option value="10000000">₦10 million</option>
+            <option value="25000000">₦25 million</option>
+            <option value="50000000">₦50 million</option>
+            <option value="100000000">₦100 million</option>
+            <option value="200000000">₦200 million</option>
+          </select>
+        </label>
+        <div className="flex items-center justify-center gap-2 px-2 text-xs text-muted-foreground sm:justify-end">
+          <SlidersHorizontal className="size-4 text-gold" />
+          Refine results
+        </div>
       </div>
     </form>
   );
