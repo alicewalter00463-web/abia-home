@@ -114,7 +114,7 @@ function AdminDashboard() {
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("All statuses");
   const [categoryFilter, setCategoryFilter] = useState("All categories");
-  const [selectedId, setSelectedId] = useState(demoListings[0].id);
+  const [selectedId, setSelectedId] = useState(demoListings[0]!.id);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   const filteredListings = useMemo(() => demoListings.filter((listing) => {
@@ -123,7 +123,7 @@ function AdminDashboard() {
     const matchesCategory = categoryFilter === "All categories" || listing.category === categoryFilter;
     return matchesQuery && matchesStatus && matchesCategory;
   }), [query, statusFilter, categoryFilter]);
-  const selectedListing = demoListings.find((listing) => listing.id === selectedId) ?? demoListings[0];
+  const selectedListing = demoListings.find((listing) => listing.id === selectedId) ?? demoListings[0]!;
 
   const chooseSection = (label: string) => {
     setActiveSection(label);
