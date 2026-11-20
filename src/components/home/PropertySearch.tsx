@@ -32,6 +32,7 @@ export function PropertySearch({
   const [query, setQuery] = useState(initial.query ?? "");
   const [bedrooms, setBedrooms] = useState(String(initial.bedrooms ?? "any"));
   const [shopRooms, setShopRooms] = useState(String(initial.shopRooms ?? "any"));
+  const [budget, setBudget] = useState(initial.maxBudget === undefined ? "" : String(initial.maxBudget));
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -39,6 +40,7 @@ export function PropertySearch({
       category,
       city,
       query,
+      ...(budget.trim() !== "" && Number.isFinite(Number(budget)) && Number(budget) >= 0 ? { maxBudget: Number(budget) } : {}),
       ...(category === "rent" || category === "sale"
         ? bedrooms === "any" ? {} : { bedrooms: Number(bedrooms) as 1 | 2 | 3 | 4 | 5 }
         : {}),
@@ -84,6 +86,13 @@ export function PropertySearch({
           <Search /> Search
         </Button>
       </div>
+
+      <label className="mt-3 flex flex-col gap-1 text-xs font-semibold text-muted-foreground">
+        Maximum budget (₦)
+        <input inputMode="numeric" type="number" min="0" step="1000" value={budget}
+          onChange={(e) => setBudget(e.target.value)} placeholder="Enter your maximum budget"
+          className="h-12 w-full rounded-xl border border-border bg-background px-3 text-sm text-charcoal" />
+      </label>
 
       {(category === "rent" || category === "sale" || category === "commercial") && (
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
