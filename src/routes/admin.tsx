@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowUpRight, Bell, Building2, CalendarDays, CheckCircle2, Clock3,
-  FileCheck2, Flag, LayoutDashboard, MapPin, Menu, MessageSquare, Search,
+  Flag, LayoutDashboard, MapPin, Menu, MessageSquare, Search,
   Settings, ShieldCheck, Tags, Users, X,
 } from "lucide-react";
 
@@ -385,7 +385,7 @@ function AdminDashboard() {
                 columns={previewPanels[activeSection]?.columns ?? []}
                 rows={previewPanels[activeSection]?.rows ?? []}
               />
-            )}}
+            )}
 
             <footer className="flex flex-col justify-between gap-2 border-t border-[#e6e2d8] pt-5 text-[11px] text-[#969b93] sm:flex-row"><span>© 2026 AbiaHome · Find. Verify. Move in.</span><span>Admin dashboard preview · No live data</span></footer>
           </div>
