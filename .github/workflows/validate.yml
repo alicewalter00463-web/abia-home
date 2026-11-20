@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [feature/admin-dashboard-preview, feature/property-search-filters, feature/commercial-property-types]
+    branches: [feature/admin-dashboard-preview, feature/property-search-filters, feature/commercial-property-types, feature/property-submission-preview]
 
 jobs:
   validate:
@@ -19,8 +19,8 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
       - name: Format admin dashboard files
-        run: bunx prettier --write src/routes/admin.tsx src/routeTree.gen.ts src/lib/listings.ts src/components/home/PropertySearch.tsx src/components/home/FeaturedProperties.tsx src/components/home/PropertyCard.tsx 'src/routes/property.$listingId.tsx'
+        run: bunx prettier --write src/routes/admin.tsx src/routeTree.gen.ts src/lib/listings.ts src/components/home/PropertySearch.tsx src/components/home/FeaturedProperties.tsx src/components/home/PropertyCard.tsx 'src/routes/property.$listingId.tsx' src/routes/list-property.tsx
       - name: Lint admin dashboard files
-        run: bunx eslint src/routes/admin.tsx src/routeTree.gen.ts src/lib/listings.ts src/components/home/PropertySearch.tsx src/components/home/FeaturedProperties.tsx src/components/home/PropertyCard.tsx
+        run: bunx eslint src/routes/admin.tsx src/routeTree.gen.ts src/lib/listings.ts src/components/home/PropertySearch.tsx src/components/home/FeaturedProperties.tsx src/components/home/PropertyCard.tsx src/components/home/CallToAction.tsx src/components/site/SiteHeader.tsx src/routes/list-property.tsx
       - name: Build application
         run: bun run build
