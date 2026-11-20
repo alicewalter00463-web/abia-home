@@ -19,7 +19,7 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
       - name: Format admin dashboard files
-        run: bunx prettier --write src/routes/admin.tsx src/routeTree.gen.ts src/lib/listings.ts src/components/home/PropertySearch.tsx src/components/home/FeaturedProperties.tsx src/components/home/PropertyCard.tsx src/routes/property.$listingId.tsx
+        run: bunx prettier --write src/routes/admin.tsx src/routeTree.gen.ts src/lib/listings.ts src/components/home/PropertySearch.tsx src/components/home/FeaturedProperties.tsx src/components/home/PropertyCard.tsx 'src/routes/property.$listingId.tsx'
       - name: Lint admin dashboard files
         run: bunx eslint src/routes/admin.tsx src/routeTree.gen.ts src/lib/listings.ts src/components/home/PropertySearch.tsx src/components/home/FeaturedProperties.tsx src/components/home/PropertyCard.tsx
       - name: Build application
