@@ -161,11 +161,11 @@ for update to authenticated
 using (owner_id = auth.uid() and status in ('draft','pending','approved','rejected'))
 with check (
   owner_id = auth.uid()
-  and not public.is_suspended(auth.uid())
+  and not public.current_user_is_suspended()
   and (
-    public.has_role(auth.uid(),'landlord'::public.app_role)
-    or public.has_role(auth.uid(),'agent'::public.app_role)
-    or public.has_role(auth.uid(),'seller'::public.app_role)
+    public.current_user_has_role('landlord'::public.app_role)
+    or public.current_user_has_role('agent'::public.app_role)
+    or public.current_user_has_role('seller'::public.app_role)
   )
 );
 
@@ -179,7 +179,7 @@ create policy "listing_images_owner_insert" on public.listing_images
 for insert to authenticated
 with check (
   owner_id = auth.uid()
-  and not public.is_suspended(auth.uid())
+  and not public.current_user_is_suspended()
   and exists (select 1 from public.listings l where l.id = listing_id and l.owner_id = auth.uid())
 );
 
@@ -273,7 +273,7 @@ for insert to authenticated
 with check (
   bucket_id='abiahome-listing-photos'
   and (storage.foldername(name))[1]=auth.uid()::text
-  and not public.is_suspended(auth.uid())
+  and not public.current_user_is_suspended()
 );
 
 drop policy if exists "listing_photo_owner_read" on storage.objects;
