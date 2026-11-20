@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { MapPin, Search } from "lucide-react";
+import { MapPin, Search, SlidersHorizontal } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -32,10 +32,13 @@ export function PropertySearch({
   );
   const [city, setCity] = useState<NonNullable<ListingFilters["city"]>>(initial.city ?? "all");
   const [query, setQuery] = useState(initial.query ?? "");
+  const [bedrooms, setBedrooms] = useState<"all" | number>(initial.bedrooms ?? "all");
+  const [maxPrice, setMaxPrice] = useState<"all" | number>(initial.maxPrice ?? "all");
+  const [commercialType, setCommercialType] = useState<NonNullable<ListingFilters["commercialType"]>>(initial.commercialType ?? "all");
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    onSearch({ category, city, query });
+    onSearch({ category, city, query, bedrooms, maxPrice, commercialType });
   };
 
   return (
@@ -108,6 +111,53 @@ export function PropertySearch({
           <Search /> Search
         </Button>
       </div>
+
+      <div className="mt-3 grid gap-2 border-t border-border/70 pt-3 sm:grid-cols-[1fr_1fr_auto]">
+        <label className="flex min-h-12 items-center gap-3 rounded-xl bg-secondary px-4 text-sm text-charcoal">
+          <span className="shrink-0 text-muted-foreground">Bedrooms</span>
+          <select value={bedrooms} onChange={(e) => setBedrooms(e.target.value === "all" ? "all" : Number(e.target.value) as 1 | 2 | 3 | 4 | 5)} className="min-w-0 flex-1 bg-transparent text-right outline-none">
+            <option value="all">Any</option>
+            <option value="1">1 bedroom</option>
+            <option value="2">2 bedrooms</option>
+            <option value="3">3 bedrooms</option>
+            <option value="4">4 bedrooms</option>
+            <option value="5">5+ bedrooms</option>
+          </select>
+        </label>
+        <label className="flex min-h-12 items-center gap-3 rounded-xl bg-secondary px-4 text-sm text-charcoal">
+          <span className="shrink-0 text-muted-foreground">Max budget</span>
+          <select value={maxPrice} onChange={(e) => setMaxPrice(e.target.value === "all" ? "all" : Number(e.target.value))} className="min-w-0 flex-1 bg-transparent text-right outline-none">
+            <option value="all">Any budget</option>
+            <option value="1000000">₦1 million</option>
+            <option value="2000000">₦2 million</option>
+            <option value="5000000">₦5 million</option>
+            <option value="10000000">₦10 million</option>
+            <option value="25000000">₦25 million</option>
+            <option value="50000000">₦50 million</option>
+            <option value="100000000">₦100 million</option>
+            <option value="200000000">₦200 million</option>
+          </select>
+        </label>
+        <div className="flex items-center justify-center gap-2 px-2 text-xs text-muted-foreground sm:justify-end">
+          <SlidersHorizontal className="size-4 text-gold" />
+          Refine results
+        </div>
+      </div>
+
+      {category === "commercial" && (
+        <div className="mt-2 rounded-xl bg-secondary px-4 py-3">
+          <label className="flex min-h-10 items-center gap-3 text-sm text-charcoal">
+            <span className="shrink-0 font-medium text-muted-foreground">Commercial property</span>
+            <select value={commercialType} onChange={(e) => setCommercialType(e.target.value as NonNullable<ListingFilters["commercialType"]>)} className="min-w-0 flex-1 bg-transparent text-right outline-none">
+              <option value="all">All types</option>
+              <option value="shop">Shops</option>
+              <option value="office">Offices</option>
+              <option value="warehouse">Warehouses</option>
+              <option value="other">Other commercial</option>
+            </select>
+          </label>
+        </div>
+      )}
     </form>
   );
 }

@@ -41,6 +41,7 @@ export const DEMO_LISTINGS: Listing[] = [
     id: "demo-3",
     title: "Ground-floor retail units",
     category: "commercial",
+    commercialType: "shop",
     city: "Aba",
     area: "Faulks Road",
     price: 3_500_000,

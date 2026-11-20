@@ -56,7 +56,7 @@ export function SiteHeader() {
             size="pill"
             className="hidden sm:inline-flex"
           >
-            <a href="#landlords">
+            <a href="/list-property">
               List a property <ArrowUpRight />
             </a>
           </Button>
