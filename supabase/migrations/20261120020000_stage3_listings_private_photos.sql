@@ -113,7 +113,7 @@ for select to anon, authenticated using (is_active);
 drop policy if exists "listings_public_approved_read" on public.listings;
 create policy "listings_public_approved_read" on public.listings
 for select to anon, authenticated
-using (status = 'approved' and not public.is_suspended(owner_id));
+using (status = 'approved' and true);
 
 drop policy if exists "listings_owner_read" on public.listings;
 create policy "listings_owner_read" on public.listings
@@ -129,11 +129,11 @@ create policy "listings_owner_insert" on public.listings
 for insert to authenticated
 with check (
   owner_id = auth.uid()
-  and not public.is_suspended(auth.uid())
+  and not public.current_user_is_suspended()
   and (
-    public.has_role(auth.uid(),'landlord'::public.app_role)
-    or public.has_role(auth.uid(),'agent'::public.app_role)
-    or public.has_role(auth.uid(),'seller'::public.app_role)
+    public.current_user_has_role('landlord'::public.app_role)
+    or public.current_user_has_role('agent'::public.app_role)
+    or public.current_user_has_role('seller'::public.app_role)
   )
 );
 
