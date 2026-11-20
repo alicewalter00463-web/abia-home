@@ -102,6 +102,24 @@ create trigger listings_prepare_write
 before insert or update on public.listings
 for each row execute function public.prepare_listing_write();
 
+
+-- Public visibility is computed in a narrowly scoped SECURITY DEFINER helper.
+-- It reveals only whether a listing is publicly visible, not profile fields.
+create or replace function public.is_listing_publicly_visible(_listing_id uuid)
+returns boolean
+language sql stable security definer
+set search_path = public, pg_temp
+as $
+  select exists (
+    select 1
+    from public.listings l
+    join public.profiles p on p.id = l.owner_id
+    where l.id = _listing_id
+      and l.status = 'approved'::public.listing_status
+      and p.is_suspended = false
+  );
+$;
+
 alter table public.categories enable row level security;
 alter table public.listings enable row level security;
 alter table public.listing_images enable row level security;
@@ -113,7 +131,7 @@ for select to anon, authenticated using (is_active);
 drop policy if exists "listings_public_approved_read" on public.listings;
 create policy "listings_public_approved_read" on public.listings
 for select to anon, authenticated
-using (status = 'approved' and true);
+using (public.is_listing_publicly_visible(id));
 
 drop policy if exists "listings_owner_read" on public.listings;
 create policy "listings_owner_read" on public.listings
@@ -232,6 +250,8 @@ end;
 $$;
 
 revoke all on function public.prepare_listing_write() from public,anon,authenticated;
+revoke all on function public.is_listing_publicly_visible(uuid) from public;
+grant execute on function public.is_listing_publicly_visible(uuid) to anon, authenticated;
 revoke all on function public.admin_review_listing(uuid,public.listing_status,text) from public,anon;
 revoke all on function public.admin_set_listing_featured(uuid,boolean) from public,anon;
 grant execute on function public.admin_review_listing(uuid,public.listing_status,text) to authenticated;
