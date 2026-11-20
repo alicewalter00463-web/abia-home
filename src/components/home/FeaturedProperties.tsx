@@ -18,12 +18,16 @@ export function FeaturedProperties({
   const isFiltered =
     (filters.category && filters.category !== "all") ||
     (filters.city && filters.city !== "all") ||
-    !!filters.query?.trim();
+    !!filters.query?.trim() ||
+    filters.bedrooms !== undefined ||
+    filters.shopRooms !== undefined;
 
   const summary = [
     filters.category && filters.category !== "all" ? CATEGORY_LABELS[filters.category] : null,
     filters.city && filters.city !== "all" ? filters.city : null,
     filters.query?.trim() ? `“${filters.query.trim()}”` : null,
+    filters.bedrooms !== undefined ? `${filters.bedrooms === 5 ? "5+" : filters.bedrooms} bedrooms` : null,
+    filters.shopRooms !== undefined ? `${filters.shopRooms === 4 ? "4+" : filters.shopRooms} shop rooms` : null,
   ]
     .filter(Boolean)
     .join(" · ");
