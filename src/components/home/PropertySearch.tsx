@@ -34,10 +34,11 @@ export function PropertySearch({
   const [query, setQuery] = useState(initial.query ?? "");
   const [bedrooms, setBedrooms] = useState<"all" | number>(initial.bedrooms ?? "all");
   const [maxPrice, setMaxPrice] = useState<"all" | number>(initial.maxPrice ?? "all");
+  const [commercialType, setCommercialType] = useState<NonNullable<ListingFilters["commercialType"]>>(initial.commercialType ?? "all");
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    onSearch({ category, city, query, bedrooms, maxPrice });
+    onSearch({ category, city, query, bedrooms, maxPrice, commercialType });
   };
 
   return (
@@ -142,6 +143,21 @@ export function PropertySearch({
           Refine results
         </div>
       </div>
+
+      {category === "commercial" && (
+        <div className="mt-2 rounded-xl bg-secondary px-4 py-3">
+          <label className="flex min-h-10 items-center gap-3 text-sm text-charcoal">
+            <span className="shrink-0 font-medium text-muted-foreground">Commercial property</span>
+            <select value={commercialType} onChange={(e) => setCommercialType(e.target.value as NonNullable<ListingFilters["commercialType"]>)} className="min-w-0 flex-1 bg-transparent text-right outline-none">
+              <option value="all">All types</option>
+              <option value="shop">Shops</option>
+              <option value="office">Offices</option>
+              <option value="warehouse">Warehouses</option>
+              <option value="other">Other commercial</option>
+            </select>
+          </label>
+        </div>
+      )}
     </form>
   );
 }
