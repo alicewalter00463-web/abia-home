@@ -1,6 +1,5 @@
 import { ArrowRight, Building, Search } from "lucide-react";
 
-import { CONTACT } from "@/components/site/nav-links";
 import { Reveal } from "@/components/site/Reveal";
 import { Button } from "@/components/ui/button";
 
@@ -42,12 +41,12 @@ export function CallToAction() {
                 List with AbiaHome and reach serious tenants and buyers.
               </h2>
               <p className="mt-4 leading-relaxed text-on-dark/85">
-                Landlord listings are opening soon. Get in touch to be among the first in Umuahia.
+                Preview your property details and see the information AbiaHome will need before a listing can be reviewed.
               </p>
               <div className="mt-auto pt-8">
                 <Button asChild variant="gold" size="xl">
-                  <a href={`mailto:${CONTACT.email}?subject=Listing%20my%20property%20on%20AbiaHome`}>
-                    Register interest <ArrowRight />
+                  <a href="/list-property">
+                    Start a property listing <ArrowRight />
                   </a>
                 </Button>
               </div>
