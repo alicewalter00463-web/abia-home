@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [feature/admin-dashboard-preview]
+    branches: [feature/admin-dashboard-preview, feature/admin-management-sections]
 
 jobs:
   validate:

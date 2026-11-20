@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowUpRight, Bell, Building2, CalendarDays, CheckCircle2, Clock3,
-  FileCheck2, Flag, LayoutDashboard, MapPin, Menu, MessageSquare, Search,
+  Flag, LayoutDashboard, MapPin, Menu, MessageSquare, Search,
   Settings, ShieldCheck, Tags, Users, X,
 } from "lucide-react";
 
@@ -99,6 +99,108 @@ const stats = [
   { label: "Registered users", value: "36", note: "Demo data", icon: Users },
   { label: "Open reports", value: "03", note: "Demo data", icon: Flag },
 ];
+
+type PreviewPanelData = {
+  description: string;
+  columns: string[];
+  rows: string[][];
+};
+
+const previewPanels: Record<string, PreviewPanelData> = {
+  Users: {
+    description: "Sample accounts only. Identity and account controls are not connected.",
+    columns: ["Account", "Role", "Location", "Account status", "Joined"],
+    rows: [
+      ["Demo landlord 01", "Landlord", "Umuahia", "Awaiting verification", "18 Nov 2026"],
+      ["Demo agent 02", "Agent", "Umuahia", "Awaiting verification", "17 Nov 2026"],
+      ["Demo seeker 03", "Seeker", "Aba", "Active sample", "16 Nov 2026"],
+      ["Demo seller 04", "Seller", "Umuahia", "Awaiting verification", "15 Nov 2026"],
+    ],
+  },
+  "Verification requests": {
+    description: "Illustrative review queue. No identity documents are stored or reviewed here.",
+    columns: ["Request", "Applicant", "Verification type", "Submitted", "Status"],
+    rows: [
+      ["VR-DEMO-001", "Demo landlord 01", "Identity + property authority", "20 Nov 2026", "Pending sample"],
+      ["VR-DEMO-002", "Demo agent 02", "Agent identity / credentials", "19 Nov 2026", "Pending sample"],
+      ["VR-DEMO-003", "Demo seller 04", "Land ownership documents", "18 Nov 2026", "Needs information"],
+    ],
+  },
+  Enquiries: {
+    description: "Sample seeker enquiries. Messages and contact details are fictional.",
+    columns: ["Enquiry", "Property", "Seeker", "Received", "Status"],
+    rows: [
+      ["ENQ-DEMO-001", "Modern 2-bedroom apartment", "Demo seeker 03", "20 Nov 2026", "New sample"],
+      ["ENQ-DEMO-002", "Shop space on a busy street", "Demo seeker 05", "19 Nov 2026", "Responded sample"],
+      ["ENQ-DEMO-003", "Family home with spacious compound", "Demo seeker 06", "18 Nov 2026", "Closed sample"],
+    ],
+  },
+  Reports: {
+    description: "Example reports for planning moderation workflows. No real reports are connected.",
+    columns: ["Report", "Reason", "Reported by", "Received", "Status"],
+    rows: [
+      ["REP-DEMO-001", "Suspected duplicate listing", "Demo seeker 03", "20 Nov 2026", "Open sample"],
+      ["REP-DEMO-002", "Incorrect property photos", "Demo seeker 05", "19 Nov 2026", "Under review sample"],
+      ["REP-DEMO-003", "Unresponsive contact", "Demo seeker 06", "17 Nov 2026", "Resolved sample"],
+    ],
+  },
+  Categories: {
+    description: "Proposed marketplace categories. Changes here are previews and do not alter the live website.",
+    columns: ["Category", "Example inventory", "Availability", "Notes"],
+    rows: [
+      ["Houses for rent", "Apartments and houses", "Enabled in preview", "Initial Umuahia focus"],
+      ["Commercial rentals", "Shops and offices", "Enabled in preview", "Business premises"],
+      ["Houses for sale", "Residential properties", "Enabled in preview", "Sale listings"],
+      ["Land for sale", "Residential and other plots", "Enabled in preview", "Ownership checks required"],
+    ],
+  },
+  Settings: {
+    description: "Planned platform settings. These values are examples, not active configuration.",
+    columns: ["Setting", "Preview value", "Status", "Purpose"],
+    rows: [
+      ["Primary launch city", "Umuahia", "Planned", "Start with the first launch market"],
+      ["Expansion city", "Aba", "Planned", "Keep hidden until launch readiness"],
+      ["Listing review", "Manual admin review", "Planned", "New submissions require review"],
+      ["Enquiry access", "Sign-in required", "Planned", "Reduce anonymous spam"],
+      ["Property photos", "Private storage", "Planned", "Protect unpublished listing images"],
+    ],
+  },
+};
+
+function PreviewSection({ title, description, columns, rows }: { title: string; description: string; columns: string[]; rows: string[][] }) {
+  const [search, setSearch] = useState("");
+  const visibleRows = useMemo(
+    () => rows.filter((row) => row.join(" ").toLowerCase().includes(search.toLowerCase())),
+    [rows, search],
+  );
+
+  return (
+    <Card className="overflow-hidden rounded-2xl border-[#e9e5dc] bg-white shadow-[0_3px_16px_rgba(41,45,41,0.04)]">
+      <div className="border-b border-[#eeeae2] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div><h3 className="font-display text-xl font-semibold">{title}</h3><p className="mt-1 text-xs text-[#858b83]">{description}</p></div>
+          <Badge variant="outline" className="rounded-full border-[#eadfc9] bg-[#fbf5e8] text-[#80683b]">Sample records</Badge>
+        </div>
+      </div>
+      <div className="space-y-3 p-5">
+        <div className="relative max-w-md">
+          <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#92988f]" />
+          <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={`Search ${title.toLowerCase()}...`} aria-label={`Search ${title.toLowerCase()}`} className="h-11 w-full rounded-xl border border-[#e7e4dc] bg-[#fcfbf8] pl-9 pr-3 text-sm outline-none transition focus:border-[#174c3a] focus:ring-2 focus:ring-[#174c3a]/10" />
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[680px] text-left text-sm">
+            <thead><tr className="border-b border-[#eeeae2] text-[10px] font-bold uppercase tracking-[0.12em] text-[#939990]">{columns.map((column) => <th key={column} className="px-3 py-3 first:pl-0">{column}</th>)}</tr></thead>
+            <tbody>
+              {visibleRows.map((row, index) => <tr key={row[0] ?? index} className="border-b border-[#f0eee8] last:border-0 hover:bg-[#f8f8f3]">{row.map((cell, cellIndex) => <td key={`${row[0]}-${cellIndex}`} className="px-3 py-4 text-xs text-[#687168] first:pl-0">{cell}</td>)}</tr>)}
+              {visibleRows.length === 0 && <tr><td colSpan={columns.length} className="py-12 text-center text-sm text-[#899087]">No sample records match that search.</td></tr>}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-[11px] text-[#969b93]">Showing {visibleRows.length} of {rows.length} sample records.</p>
+      </div>
+    </Card>
+  );
+}
 
 function StatusBadge({ status }: { status: Status }) {
   const styles: Record<Status, string> = {
@@ -277,14 +379,12 @@ function AdminDashboard() {
                 </section>
               </>
             ) : (
-              <Card className="rounded-2xl border-[#e9e5dc] bg-white">
-                <CardContent className="flex min-h-[340px] flex-col items-center justify-center p-8 text-center">
-                  <div className="grid size-14 place-items-center rounded-2xl bg-[#edf3ee] text-[#174c3a]"><FileCheck2 className="size-7" /></div>
-                  <h3 className="mt-5 font-display text-2xl font-semibold">{activeSection}</h3>
-                  <p className="mt-2 max-w-md text-sm leading-6 text-[#788076]">This section is mapped in the dashboard navigation. Its workflow will be connected after admin authentication and the database are reviewed and approved.</p>
-                  <Badge variant="outline" className="mt-4 rounded-full border-[#eadfc9] bg-[#fbf5e8] text-[#80683b]">Not connected yet</Badge>
-                </CardContent>
-              </Card>
+              <PreviewSection
+                title={activeSection}
+                description={previewPanels[activeSection]?.description ?? "Preview workspace"}
+                columns={previewPanels[activeSection]?.columns ?? []}
+                rows={previewPanels[activeSection]?.rows ?? []}
+              />
             )}
 
             <footer className="flex flex-col justify-between gap-2 border-t border-[#e6e2d8] pt-5 text-[11px] text-[#969b93] sm:flex-row"><span>© 2026 AbiaHome · Find. Verify. Move in.</span><span>Admin dashboard preview · No live data</span></footer>
