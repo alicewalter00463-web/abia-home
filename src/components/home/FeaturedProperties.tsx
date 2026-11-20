@@ -18,12 +18,18 @@ export function FeaturedProperties({
   const isFiltered =
     (filters.category && filters.category !== "all") ||
     (filters.city && filters.city !== "all") ||
-    !!filters.query?.trim();
+    !!filters.query?.trim() ||
+    (filters.bedrooms !== undefined && filters.bedrooms !== "all") ||
+    (filters.maxPrice !== undefined && filters.maxPrice !== "all") ||
+    (filters.commercialType !== undefined && filters.commercialType !== "all");
 
   const summary = [
     filters.category && filters.category !== "all" ? CATEGORY_LABELS[filters.category] : null,
     filters.city && filters.city !== "all" ? filters.city : null,
     filters.query?.trim() ? `“${filters.query.trim()}”` : null,
+    filters.bedrooms && filters.bedrooms !== "all" ? `${filters.bedrooms === 5 ? "5+" : filters.bedrooms} bedrooms` : null,
+    filters.maxPrice && filters.maxPrice !== "all" ? `up to ₦${filters.maxPrice.toLocaleString("en-NG")}` : null,
+    filters.commercialType && filters.commercialType !== "all" ? filters.commercialType : null,
   ]
     .filter(Boolean)
     .join(" · ");
