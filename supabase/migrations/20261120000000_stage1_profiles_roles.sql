@@ -90,6 +90,28 @@ as $
     and not public.is_suspended(auth.uid());
 $;
 
+
+-- Safe current-user helpers for row-level security. Unlike the lower-level
+-- parameterized helpers, these cannot be used to inspect another account.
+create or replace function public.current_user_has_role(_role public.app_role)
+returns boolean
+language sql stable security definer
+set search_path = public, pg_temp
+as $
+  select auth.uid() is not null
+    and exists (select 1 from public.user_roles ur
+                where ur.user_id = auth.uid() and ur.role = _role);
+$;
+
+create or replace function public.current_user_is_suspended()
+returns boolean
+language sql stable security definer
+set search_path = public, pg_temp
+as $
+  select coalesce((select p.is_suspended from public.profiles p
+                   where p.id = auth.uid()), false);
+$;
+
 -- New accounts always receive a profile and the seeker role.
 create or replace function public.handle_new_user()
 returns trigger
@@ -190,6 +212,10 @@ revoke all on function public.request_marketplace_role(public.app_role) from pub
 -- Only the no-argument admin predicate is callable by signed-in users. It
 -- evaluates auth.uid() internally and cannot be used to inspect other users.
 grant execute on function public.is_active_admin() to authenticated;
+grant execute on function public.current_user_has_role(public.app_role) to authenticated;
+grant execute on function public.current_user_is_suspended() to authenticated;
+revoke all on function public.current_user_has_role(public.app_role) from public, anon;
+revoke all on function public.current_user_is_suspended() from public, anon;
 grant execute on function public.request_marketplace_role(public.app_role) to authenticated;
 
 commit;
