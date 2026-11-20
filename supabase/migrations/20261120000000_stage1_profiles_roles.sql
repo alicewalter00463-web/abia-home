@@ -76,17 +76,19 @@ as $$
   ), false);
 $$;
 
-create or replace function public.is_active_admin(_user_id uuid default auth.uid())
+-- Admin checks always use the authenticated caller. Do not accept an arbitrary
+-- user UUID here: otherwise an authenticated user could probe another account.
+create or replace function public.is_active_admin()
 returns boolean
 language sql
 stable
 security definer
 set search_path = public, pg_temp
-as $$
-  select _user_id is not null
-    and public.has_role(_user_id, 'admin'::public.app_role)
-    and not public.is_suspended(_user_id);
-$$;
+as $
+  select auth.uid() is not null
+    and public.has_role(auth.uid(), 'admin'::public.app_role)
+    and not public.is_suspended(auth.uid());
+$;
 
 -- New accounts always receive a profile and the seeker role.
 create or replace function public.handle_new_user()
@@ -155,18 +157,18 @@ alter table public.user_roles enable row level security;
 drop policy if exists "profiles_select_self_or_admin" on public.profiles;
 create policy "profiles_select_self_or_admin"
 on public.profiles for select to authenticated
-using (id = auth.uid() or public.is_active_admin(auth.uid()));
+using (id = auth.uid() or public.is_active_admin());
 
 drop policy if exists "profiles_update_self_or_admin" on public.profiles;
 create policy "profiles_update_self_or_admin"
 on public.profiles for update to authenticated
-using (id = auth.uid() or public.is_active_admin(auth.uid()))
-with check (id = auth.uid() or public.is_active_admin(auth.uid()));
+using (id = auth.uid() or public.is_active_admin())
+with check (id = auth.uid() or public.is_active_admin());
 
 drop policy if exists "user_roles_select_self_or_admin" on public.user_roles;
 create policy "user_roles_select_self_or_admin"
 on public.user_roles for select to authenticated
-using (user_id = auth.uid() or public.is_active_admin(auth.uid()));
+using (user_id = auth.uid() or public.is_active_admin());
 
 -- No direct role writes from client sessions. Role assignment is through the
 -- restricted RPC above or trusted SQL/admin workflows added in a later stage.
@@ -181,13 +183,13 @@ grant select on public.profiles to authenticated;
 
 revoke all on function public.set_updated_at() from public, anon, authenticated;
 revoke all on function public.handle_new_user() from public, anon, authenticated;
-revoke all on function public.has_role(uuid, public.app_role) from public, anon;
-revoke all on function public.is_suspended(uuid) from public, anon;
-revoke all on function public.is_active_admin(uuid) from public, anon;
+revoke all on function public.has_role(uuid, public.app_role) from public, anon, authenticated;
+revoke all on function public.is_suspended(uuid) from public, anon, authenticated;
+revoke all on function public.is_active_admin() from public, anon;
 revoke all on function public.request_marketplace_role(public.app_role) from public, anon;
-grant execute on function public.has_role(uuid, public.app_role) to authenticated;
-grant execute on function public.is_suspended(uuid) to authenticated;
-grant execute on function public.is_active_admin(uuid) to authenticated;
+-- Only the no-argument admin predicate is callable by signed-in users. It
+-- evaluates auth.uid() internally and cannot be used to inspect other users.
+grant execute on function public.is_active_admin() to authenticated;
 grant execute on function public.request_marketplace_role(public.app_role) to authenticated;
 
 commit;
