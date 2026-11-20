@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [feature/admin-dashboard-preview]
+    branches: [feature/secure-admin-foundation]
 
 jobs:
   validate:
@@ -22,5 +22,7 @@ jobs:
         run: bunx prettier --write src/routes/admin.tsx src/routeTree.gen.ts
       - name: Lint admin dashboard files
         run: bunx eslint src/routes/admin.tsx src/routeTree.gen.ts
+      - name: Run automated tests
+        run: bun run test
       - name: Build application
         run: bun run build
