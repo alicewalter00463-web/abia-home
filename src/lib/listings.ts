@@ -37,6 +37,7 @@ export type ListingFilters = {
   query?: string;
   bedrooms?: 1 | 2 | 3 | 4 | 5;
   shopRooms?: 1 | 2 | 3 | 4;
+  maxBudget?: number;
 };
 
 export function filterListings(listings: Listing[], filters: ListingFilters): Listing[] {
@@ -44,6 +45,7 @@ export function filterListings(listings: Listing[], filters: ListingFilters): Li
   return listings.filter((l) => {
     if (filters.category && filters.category !== "all" && l.category !== filters.category) return false;
     if (filters.city && filters.city !== "all" && l.city !== filters.city) return false;
+    if (filters.maxBudget !== undefined && l.price > filters.maxBudget) return false;
     if (filters.bedrooms !== undefined) {
       if (l.category !== "rent" && l.category !== "sale") return false;
       if (filters.bedrooms === 5 ? (l.bedrooms ?? 0) < 5 : l.bedrooms !== filters.bedrooms) return false;
