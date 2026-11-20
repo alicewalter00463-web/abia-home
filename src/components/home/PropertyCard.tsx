@@ -1,4 +1,4 @@
-import { Bath, BedDouble, MapPin, Ruler } from "lucide-react";
+import { Bath, BedDouble, MapPin, Ruler, Store, Warehouse, BriefcaseBusiness } from "lucide-react";
 
 import { CATEGORY_LABELS, formatNaira, type Listing } from "@/lib/listings";
 
@@ -32,6 +32,12 @@ export function PropertyCard({ listing }: { listing: Listing }) {
         <h3 className="mt-2 text-xl leading-snug font-medium text-charcoal">{listing.title}</h3>
 
         <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
+          {listing.commercialType && (
+            <li className="flex items-center gap-1.5">
+              {listing.commercialType === "shop" ? <Store className="size-4 text-gold" /> : listing.commercialType === "warehouse" ? <Warehouse className="size-4 text-gold" /> : <BriefcaseBusiness className="size-4 text-gold" />}
+              {listing.commercialType === "shop" ? "Shop" : listing.commercialType === "office" ? "Office" : listing.commercialType === "warehouse" ? "Warehouse" : "Other commercial"}
+            </li>
+          )}
           {listing.bedrooms != null && (
             <li className="flex items-center gap-1.5">
               <BedDouble className="size-4 text-gold" /> {listing.bedrooms} bed
