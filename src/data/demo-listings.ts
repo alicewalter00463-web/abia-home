@@ -45,6 +45,8 @@ export const DEMO_LISTINGS: Listing[] = [
     area: "Faulks Road",
     price: 3_500_000,
     pricePeriod: "year",
+    commercialSpaceType: "shop",
+    shopRooms: 4,
     size: "4 shop units",
     image: commercial,
     isDemo: true,
