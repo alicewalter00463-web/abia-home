@@ -88,6 +88,11 @@ function SignIn() {
             />
           </label>
         )}
+        {mode === "signup" && (
+          <p className="text-sm">
+            By creating an account you accept our <Link to="/privacy" className="underline">privacy notice</Link>.
+          </p>
+        )}
         <Button type="submit" variant="forest" size="xl" className="w-full" disabled={busy}>
           {busy ? "Please wait…" : title}
         </Button>

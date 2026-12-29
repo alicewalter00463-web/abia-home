@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import { AuthShell, inputClass } from "@/components/site/AuthShell";
 import { ListingReview } from "@/components/site/ListingReview";
+import { ReportReview } from "@/components/site/ReportReview";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
@@ -96,6 +97,7 @@ function Requests() {
         </section>
       ))}
       <ListingReview />
+      <ReportReview />
       <Link to="/login" className="text-sm font-semibold text-forest underline">Your account</Link>
     </AuthShell>
   );

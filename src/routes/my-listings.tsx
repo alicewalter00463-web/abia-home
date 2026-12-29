@@ -22,6 +22,19 @@ function Page() {
   );
 }
 
+// Redrawing a photo drops hidden data such as the GPS location where it was taken.
+async function cleanPhoto(file: File) {
+  const image = await createImageBitmap(file);
+  const scale = Math.min(1, 1600 / Math.max(image.width, image.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(image.width * scale);
+  canvas.height = Math.round(image.height * scale);
+  canvas.getContext("2d")!.drawImage(image, 0, 0, canvas.width, canvas.height);
+  return new Promise<Blob>((resolve, reject) =>
+    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("Photo could not be read"))), "image/jpeg", 0.85),
+  );
+}
+
 function Mine({ userId }: { userId: string }) {
   const { items, error, load } = useListings({ ownerId: userId });
   const [message, setMessage] = useState("");
@@ -61,7 +74,12 @@ function Mine({ userId }: { userId: string }) {
     if (address.error) problems.push(address.error.message);
     for (const file of files) {
       const path = `${userId}/${listing.id}/${crypto.randomUUID()}`;
-      const upload = await supabase.storage.from("listing-photos").upload(path, file);
+      const photo = await cleanPhoto(file).catch(() => null);
+      if (!photo) {
+        problems.push(`${file.name}: could not be read`);
+        continue;
+      }
+      const upload = await supabase.storage.from("listing-photos").upload(path, photo, { contentType: "image/jpeg" });
       const failed = upload.error ?? (await supabase.from("listing_images").insert({ listing_id: listing.id, path })).error;
       if (failed) problems.push(`${file.name}: ${failed.message}`);
     }
