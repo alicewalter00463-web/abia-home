@@ -66,6 +66,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
+import { ThemeToggle } from "@/components/site/ThemeToggle";
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   // Each route can override these. Never add og:image or twitter:image here:
   // every page without its own would inherit the root's preview image.
@@ -99,6 +101,7 @@ function RootComponent() {
       <HeadContent />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <ThemeToggle />
     </QueryClientProvider>
   );
 }

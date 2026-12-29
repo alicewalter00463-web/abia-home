@@ -35,10 +35,15 @@ async function cleanPhoto(file: File) {
   );
 }
 
+const TABS = ["Overview", "My properties", "Add property"] as const;
+type Tab = (typeof TABS)[number];
+
 function Mine({ userId }: { userId: string }) {
   const { items, error, load } = useListings({ ownerId: userId });
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [tab, setTab] = useState<Tab>("Overview");
+  const total = (status: string) => items.filter((i) => i.status === status).length;
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -96,8 +101,48 @@ function Mine({ userId }: { userId: string }) {
   }
 
   return (
-    <AuthShell title="My properties">
-      <form onSubmit={submit} className="space-y-3">
+    <div className="min-h-screen bg-background md:flex">
+      <aside className="bg-forest p-4 md:w-60 md:shrink-0">
+        <p className="font-display text-xl font-semibold text-on-dark">AbiaHome Agent</p>
+        <nav className="mt-4 flex flex-wrap gap-2 md:flex-col">
+          {TABS.map((name) => (
+            <button
+              key={name}
+              type="button"
+              aria-current={tab === name ? "page" : undefined}
+              onClick={() => setTab(name)}
+              className={`rounded-xl px-4 py-2 text-left text-sm font-semibold ${tab === name ? "bg-card text-forest" : "text-on-dark"}`}
+            >
+              {name}
+            </button>
+          ))}
+        </nav>
+        <div className="mt-4 flex gap-4 text-sm text-on-dark underline md:flex-col">
+          <Link to="/">View site</Link>
+          <Link to="/login">My account</Link>
+        </div>
+      </aside>
+      <main className="w-full max-w-3xl space-y-4 p-5 pb-24">
+        <h1 className="font-display text-3xl font-semibold">{tab}</h1>
+        <p role="status" className="text-sm">{message || error}</p>
+        {tab === "Overview" && (
+          <div className="grid grid-cols-2 gap-3">
+            {[
+              ["All properties", items.length],
+              ["Live", total("approved")],
+              ["Waiting for approval", total("pending")],
+              ["Rejected", total("rejected")],
+              ["Unavailable", total("unavailable")],
+            ].map(([label, value]) => (
+              <div key={label} className="rounded-2xl border border-border bg-card p-4">
+                <span className="block text-3xl font-bold text-forest">{value}</span>
+                <span className="block text-sm">{label}</span>
+              </div>
+            ))}
+          </div>
+        )}
+        {/* Hidden rather than removed, so typed details survive a tab change. */}
+        <form onSubmit={submit} className={tab === "Add property" ? "space-y-3" : "hidden"}>
         <input name="title" className={inputClass} placeholder="Title, e.g. 2 bedroom flat" minLength={5} maxLength={120} required />
         <select name="purpose" aria-label="Purpose" className={inputClass}>
           <option value="rent">For rent</option>
@@ -120,8 +165,8 @@ function Mine({ userId }: { userId: string }) {
         </label>
         <Button type="submit" variant="forest" size="xl" className="w-full" disabled={busy}>Submit property</Button>
       </form>
-      <p role="status" className="text-sm">{message || error}</p>
-      {items.map((item) => (
+      {tab === "My properties" && items.length === 0 && <p>You have not added a property yet.</p>}
+      {tab === "My properties" && items.map((item) => (
         <ListingCard key={item.id} item={item}>
           <p className="text-sm font-semibold">
             Status: {item.status}
@@ -134,6 +179,7 @@ function Mine({ userId }: { userId: string }) {
           )}
         </ListingCard>
       ))}
-    </AuthShell>
+      </main>
+    </div>
   );
 }
