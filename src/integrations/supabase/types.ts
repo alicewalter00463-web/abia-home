@@ -27,6 +27,9 @@ export type Database = {
     };
     Views: Record<never, never>;
     Functions: {
+      admin_list_admins: { Args: Record<never, never>; Returns: { user_id: string; email: string }[] };
+      admin_add_admin: { Args: { _email: string }; Returns: undefined };
+      admin_remove_admin: { Args: { _user_id: string }; Returns: undefined };
       admin_review_listing: { Args: { _id: string; _approve: boolean; _reason?: string }; Returns: undefined };
       mark_listing_unavailable: { Args: { _id: string }; Returns: undefined };
       is_active_admin: { Args: Record<never, never>; Returns: boolean };
