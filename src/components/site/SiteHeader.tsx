@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
@@ -50,6 +51,12 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <Link
+            to="/login"
+            className={cn("px-2 text-sm font-semibold", scrolled ? "text-forest" : "text-on-dark")}
+          >
+            Sign in
+          </Link>
           <Button
             asChild
             variant={scrolled ? "forest" : "gold"}
