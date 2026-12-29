@@ -138,6 +138,9 @@ function Account({ userId, email }: { userId: string; email: string | undefined 
           <Link to="/admin">Open admin page</Link>
         </Button>
       )}
+      <Button asChild variant="outline-forest" className="w-full">
+        <Link to="/my-listings">My properties</Link>
+      </Button>
       <h2 className="font-display text-xl font-semibold">List property as</h2>
       <div className="flex gap-2">
         {ROLES.map((role) => (
