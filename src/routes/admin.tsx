@@ -45,14 +45,14 @@ function Dashboard() {
     <div className="min-h-screen bg-background md:flex">
       <aside className="bg-forest p-4 md:w-60 md:shrink-0">
         <p className="font-display text-xl font-semibold text-on-dark">AbiaHome Admin</p>
-        <nav className="mt-4 flex gap-2 overflow-x-auto md:flex-col">
+        <nav className="mt-4 flex flex-wrap gap-2 md:flex-col">
           {TABS.map((name) => (
             <button
               key={name}
               type="button"
               aria-current={tab === name ? "page" : undefined}
               onClick={() => setTab(name)}
-              className={`shrink-0 rounded-xl px-4 py-3 text-left text-sm font-semibold ${tab === name ? "bg-card text-forest" : "text-on-dark"}`}
+              className={`shrink-0 rounded-xl px-4 py-2 text-left text-sm font-semibold ${tab === name ? "bg-card text-forest" : "text-on-dark"}`}
             >
               {name}
             </button>
