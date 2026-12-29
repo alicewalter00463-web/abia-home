@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+
+import { useSession } from "@/lib/auth";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 import { Logo } from "@/components/brand/Logo";
@@ -10,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { NAV_LINKS } from "./nav-links";
 
 export function SiteHeader() {
+  const session = useSession();
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -55,7 +58,7 @@ export function SiteHeader() {
             to="/login"
             className={cn("px-2 text-sm font-semibold", scrolled ? "text-forest" : "text-on-dark")}
           >
-            Sign in
+            {session ? "My account" : "Sign in"}
           </Link>
           <Button
             asChild
