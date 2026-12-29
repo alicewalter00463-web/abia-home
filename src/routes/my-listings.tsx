@@ -1,11 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 
+import { EditListing } from "@/components/site/EditListing";
 import { AuthShell, inputClass } from "@/components/site/AuthShell";
 import { ListingCard, useListings } from "@/components/site/ListingCards";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useSession } from "@/lib/auth";
+import { cleanPhoto } from "@/lib/photos";
 
 export const Route = createFileRoute("/my-listings")({
   head: () => ({ meta: [{ title: "My properties | AbiaHome" }] }),
@@ -21,22 +23,6 @@ function Page() {
     </AuthShell>
   );
 }
-
-// Redrawing a photo drops hidden data such as the GPS location where it was taken.
-async function cleanPhoto(file: File) {
-  const image = await createImageBitmap(file);
-  const scale = Math.min(1, 1600 / Math.max(image.width, image.height));
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.round(image.width * scale);
-  canvas.height = Math.round(image.height * scale);
-  canvas.getContext("2d")!.drawImage(image, 0, 0, canvas.width, canvas.height);
-  return new Promise<Blob>((resolve, reject) =>
-    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("Photo could not be read"))), "image/jpeg", 0.85),
-  );
-}
-
-const TABS = ["Overview", "My properties", "Add property"] as const;
-type Tab = (typeof TABS)[number];
 
 function Mine({ userId }: { userId: string }) {
   const { items, error, load } = useListings({ ownerId: userId });
@@ -168,6 +154,7 @@ function Mine({ userId }: { userId: string }) {
       {tab === "My properties" && items.length === 0 && <p>You have not added a property yet.</p>}
       {tab === "My properties" && items.map((item) => (
         <ListingCard key={item.id} item={item}>
+          <EditListing item={item} userId={userId} onDone={load} />
           <p className="text-sm font-semibold">
             Status: {item.status}
             {item.rejection_reason ? ` (${item.rejection_reason})` : ""}
