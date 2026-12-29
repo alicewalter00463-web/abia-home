@@ -24,6 +24,9 @@ function Page() {
   );
 }
 
+const TABS = ["Overview", "My properties", "Add property"] as const;
+type Tab = (typeof TABS)[number];
+
 function Mine({ userId }: { userId: string }) {
   const { items, error, load } = useListings({ ownerId: userId });
   const [message, setMessage] = useState("");
