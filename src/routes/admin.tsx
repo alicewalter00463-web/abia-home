@@ -32,7 +32,92 @@ function AdminPage() {
       </AuthShell>
     );
   }
-  return <Requests />;
+  return <Dashboard />;
+}
+
+const TABS = ["Overview", "Requests", "Properties", "Reports", "Admins"] as const;
+type Tab = (typeof TABS)[number];
+
+function Dashboard() {
+  const [tab, setTab] = useState<Tab>("Overview");
+
+  return (
+    <div className="min-h-screen bg-background md:flex">
+      <aside className="bg-forest p-4 md:w-60 md:shrink-0">
+        <p className="font-display text-xl font-semibold text-on-dark">AbiaHome Admin</p>
+        <nav className="mt-4 flex gap-2 overflow-x-auto md:flex-col">
+          {TABS.map((name) => (
+            <button
+              key={name}
+              type="button"
+              aria-current={tab === name ? "page" : undefined}
+              onClick={() => setTab(name)}
+              className={`shrink-0 rounded-xl px-4 py-3 text-left text-sm font-semibold ${tab === name ? "bg-card text-forest" : "text-on-dark"}`}
+            >
+              {name}
+            </button>
+          ))}
+        </nav>
+        <div className="mt-4 flex gap-4 text-sm text-on-dark underline md:flex-col">
+          <Link to="/">View site</Link>
+          <Link to="/login">My account</Link>
+        </div>
+      </aside>
+      <main className="w-full max-w-3xl space-y-4 p-5">
+        {tab === "Overview" && <Overview onOpen={setTab} />}
+        {tab === "Requests" && <Requests />}
+        {tab === "Properties" && <ListingReview />}
+        {tab === "Reports" && <ReportReview />}
+        {tab === "Admins" && <AdminList />}
+      </main>
+    </div>
+  );
+}
+
+const count = { count: "exact", head: true } as const;
+
+function Overview({ onOpen }: { onOpen: (tab: Tab) => void }) {
+  const [totals, setTotals] = useState<(number | null)[]>();
+
+  useEffect(() => {
+    Promise.all([
+      supabase.from("role_requests").select("*", count).eq("status", "pending"),
+      supabase.from("listings").select("*", count).eq("status", "pending"),
+      supabase.from("listing_reports").select("*", count).eq("status", "open"),
+      supabase.from("listings").select("*", count).eq("status", "approved"),
+      supabase.from("profiles").select("*", count),
+      supabase.from("user_roles").select("*", count).eq("role", "admin"),
+    ]).then((results) => setTotals(results.map((r) => (r.error ? null : r.count))));
+  }, []);
+
+  const cards: [string, Tab | null][] = [
+    ["Access requests waiting", "Requests"],
+    ["Properties waiting", "Properties"],
+    ["Open reports", "Reports"],
+    ["Live properties", null],
+    ["Users", null],
+    ["Admins", "Admins"],
+  ];
+
+  return (
+    <>
+      <h1 className="font-display text-3xl font-semibold">Platform overview</h1>
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+        {cards.map(([label, target], i) => (
+          <button
+            key={label}
+            type="button"
+            disabled={!target}
+            onClick={() => target && onOpen(target)}
+            className="rounded-2xl border border-border bg-card p-4 text-left"
+          >
+            <span className="block text-3xl font-bold text-forest">{totals ? (totals[i] ?? "–") : "…"}</span>
+            <span className="block text-sm">{label}</span>
+          </button>
+        ))}
+      </div>
+    </>
+  );
 }
 
 type Pending = Database["public"]["Tables"]["role_requests"]["Row"] & { name: string };
@@ -74,7 +159,8 @@ function Requests() {
   }
 
   return (
-    <AuthShell title="Access requests">
+    <>
+      <h2 className="font-display text-2xl font-semibold">Access requests</h2>
       {message && <p role="status" className="text-sm">{message}</p>}
       {items?.length === 0 && <p>No requests are waiting.</p>}
       {items?.map((r) => (
@@ -97,10 +183,6 @@ function Requests() {
           </div>
         </section>
       ))}
-      <ListingReview />
-      <ReportReview />
-      <AdminList />
-      <Link to="/login" className="text-sm font-semibold text-forest underline">Your account</Link>
-    </AuthShell>
+    </>
   );
 }
