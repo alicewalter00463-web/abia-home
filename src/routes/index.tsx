@@ -7,7 +7,6 @@ import { FeaturedProperties } from "@/components/home/FeaturedProperties";
 import { Hero } from "@/components/home/Hero";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { TrustSection } from "@/components/home/TrustSection";
-import { LiveListings } from "@/components/site/ListingCards";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import type { ListingCategory, ListingFilters } from "@/lib/listings";
@@ -63,7 +62,6 @@ function Index() {
       <main>
         <Hero searchKey={searchKey} filters={filters} onSearch={search} />
         <Categories onSelect={selectCategory} />
-        <LiveListings />
         <FeaturedProperties filters={filters} onClear={clear} />
         <HowItWorks />
         <TrustSection />
