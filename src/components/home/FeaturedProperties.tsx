@@ -1,3 +1,4 @@
+import { ReportButton } from "@/components/site/ReportButton";
 import { ListingCard, useListings, type Listing } from "@/components/site/ListingCards";
 import { Button } from "@/components/ui/button";
 import { CATEGORY_LABELS, type ListingCategory, type ListingFilters } from "@/lib/listings";
@@ -55,6 +56,7 @@ export function FeaturedProperties({
               >
                 Contact on WhatsApp
               </a>
+              <ReportButton listingId={item.id} />
             </ListingCard>
           ))}
         </div>
