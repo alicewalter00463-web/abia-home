@@ -1,0 +1,41 @@
+export type AppRole = "seeker" | "landlord" | "agent" | "seller" | "admin";
+
+type Table<Row> = { Row: Row; Insert: Partial<Row>; Update: Partial<Row>; Relationships: [] };
+
+export type Database = {
+  public: {
+    Tables: {
+      profiles: Table<{ id: string; display_name: string | null; is_suspended: boolean }>;
+      user_roles: Table<{ id: string; user_id: string; role: AppRole }>;
+      role_requests: Table<{
+        id: string;
+        user_id: string;
+        role: AppRole;
+        status: "pending" | "approved" | "rejected";
+        reason: string | null;
+        created_at: string;
+      }>;
+      listings: Table<{
+        id: string; owner_id: string; title: string; purpose: string; category: string;
+        price: number; city: string; area: string; bedrooms: number | null;
+        description: string; whatsapp: string; status: string;
+        rejection_reason: string | null; created_at: string;
+      }>;
+      listing_images: Table<{ id: string; listing_id: string; path: string }>;
+      listing_private: Table<{ listing_id: string; address: string }>;
+    };
+    Views: Record<never, never>;
+    Functions: {
+      admin_review_listing: { Args: { _id: string; _approve: boolean; _reason?: string }; Returns: undefined };
+      mark_listing_unavailable: { Args: { _id: string }; Returns: undefined };
+      is_active_admin: { Args: Record<never, never>; Returns: boolean };
+      request_marketplace_role: { Args: { _role: AppRole }; Returns: undefined };
+      admin_review_role_request: {
+        Args: { _request_id: string; _approve: boolean; _reason?: string };
+        Returns: undefined;
+      };
+    };
+    Enums: { app_role: AppRole };
+    CompositeTypes: Record<never, never>;
+  };
+};
