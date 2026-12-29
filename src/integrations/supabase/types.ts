@@ -24,6 +24,7 @@ export type Database = {
       listing_images: Table<{ id: string; listing_id: string; path: string }>;
       listing_private: Table<{ listing_id: string; address: string }>;
       listing_reports: Table<{ id: string; listing_id: string; reason: string; details: string | null; status: string; created_at: string }>;
+      favourites: Table<{ user_id: string; listing_id: string }>;
     };
     Views: Record<never, never>;
     Functions: {
