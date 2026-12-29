@@ -56,6 +56,7 @@ export function SiteFooter() {
         <div className="mt-14 flex flex-col gap-3 border-t border-on-dark/10 pt-6 text-xs sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} AbiaHome. All rights reserved.</p>
           <p>Always inspect a property before you make any payment.</p>
+          <a href={`${import.meta.env.BASE_URL}privacy`} className="underline">Privacy notice</a>
         </div>
       </div>
     </footer>
