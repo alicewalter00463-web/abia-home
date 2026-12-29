@@ -9,6 +9,6 @@ export const NAV_LINKS = [
 
 /** Placeholder contact details — replace with the real ones before launch. */
 export const CONTACT = {
-  email: "hello@abiahome.ng",
+  email: "abiahome.org@gmail.com",
   location: "Umuahia, Abia State, Nigeria",
 } as const;

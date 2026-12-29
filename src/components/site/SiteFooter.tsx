@@ -55,7 +55,7 @@ export function SiteFooter() {
 
         <div className="mt-14 flex flex-col gap-3 border-t border-on-dark/10 pt-6 text-xs sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} AbiaHome. All rights reserved.</p>
-          <p>Listings currently shown on this site are demonstration content only.</p>
+          <p>Always inspect a property before you make any payment.</p>
         </div>
       </div>
     </footer>
