@@ -188,7 +188,14 @@ function Account({ userId, email }: { userId: string; email: string | undefined 
           </>
         )}
         {tab === "Saved" && <Saved />}
-        {tab === "Viewings" && <ViewingList userId={userId} />}
+        {tab === "Viewings" && (
+          <>
+            <h2 className="font-display text-xl font-semibold">Requests for your properties</h2>
+            <ViewingList userId={userId} agent />
+            <h2 className="font-display text-xl font-semibold">Requests you sent</h2>
+            <ViewingList userId={userId} />
+          </>
+        )}
         {tab === "Settings" && <Settings userId={userId} />}
       </main>
     </div>
