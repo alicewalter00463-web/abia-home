@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 
 import { FavouriteButton } from "@/components/site/FavouriteButton";
 import { ListingCard, useListings } from "@/components/site/ListingCards";
+import { ViewingList } from "@/components/site/Viewings";
 import { AuthShell, inputClass } from "@/components/site/AuthShell";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -187,13 +188,14 @@ function Account({ userId, email }: { userId: string; email: string | undefined 
           </>
         )}
         {tab === "Saved" && <Saved />}
+        {tab === "Viewings" && <ViewingList userId={userId} />}
         {tab === "Settings" && <Settings userId={userId} />}
       </main>
     </div>
   );
 }
 
-const TABS = ["Overview", "Saved", "Settings"] as const;
+const TABS = ["Overview", "Saved", "Viewings", "Settings"] as const;
 
 function Saved() {
   const { items, error } = useListings({ status: "approved" });

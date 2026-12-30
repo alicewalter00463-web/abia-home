@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 
 import { EditListing } from "@/components/site/EditListing";
+import { ViewingList } from "@/components/site/Viewings";
 import { AuthShell, inputClass } from "@/components/site/AuthShell";
 import { ListingCard, useListings } from "@/components/site/ListingCards";
 import { Button } from "@/components/ui/button";
@@ -24,7 +25,7 @@ function Page() {
   );
 }
 
-const TABS = ["Overview", "My properties", "Add property"] as const;
+const TABS = ["Overview", "My properties", "Add property", "Viewings"] as const;
 type Tab = (typeof TABS)[number];
 
 function Mine({ userId }: { userId: string }) {
@@ -130,6 +131,7 @@ function Mine({ userId }: { userId: string }) {
             ))}
           </div>
         )}
+        {tab === "Viewings" && <ViewingList userId={userId} agent />}
         {/* Hidden rather than removed, so typed details survive a tab change. */}
         <form onSubmit={submit} className={tab === "Add property" ? "space-y-3" : "hidden"}>
         <input name="title" className={inputClass} placeholder="Title, e.g. 2 bedroom flat" minLength={5} maxLength={120} required />

@@ -13,7 +13,7 @@ function Privacy() {
     <AuthShell title="Privacy notice">
       <p className="text-sm text-muted-foreground">Last updated 29 December 2026</p>
       <h2 className="font-display text-xl font-semibold">What we collect</h2>
-      <p>Your name, email address and password when you create an account (the password is stored in protected, hashed form). If you list a property: its details, photos, address and WhatsApp number. If you report a property: the reason and any details you type.</p>
+      <p>Your name, email address and password when you create an account (the password is stored in protected, hashed form). If you list a property: its details, photos, address and WhatsApp number. If you request a viewing: your name, phone number and preferred time, which are shared with whoever listed the property. If you report a property: the reason and any details you type.</p>
       <h2 className="font-display text-xl font-semibold">Why we use it</h2>
       <p>To run your account, review and show property listings, check reports and keep the marketplace safe.</p>
       <h2 className="font-display text-xl font-semibold">What others can see</h2>
