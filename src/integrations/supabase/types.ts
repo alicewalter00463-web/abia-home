@@ -25,9 +25,12 @@ export type Database = {
       listing_private: Table<{ listing_id: string; address: string }>;
       listing_reports: Table<{ id: string; listing_id: string; reason: string; details: string | null; status: string; created_at: string }>;
       favourites: Table<{ user_id: string; listing_id: string }>;
+      viewing_requests: Table<{ id: string; listing_id: string; listing_title: string; tenant_id: string; name: string; phone: string; preferred_at: string; status: string; reply: string | null }>;
     };
     Views: Record<never, never>;
     Functions: {
+      respond_viewing: { Args: { _id: string; _accept: boolean; _reply?: string }; Returns: undefined };
+      cancel_viewing: { Args: { _id: string }; Returns: undefined };
       admin_list_admins: { Args: Record<never, never>; Returns: { user_id: string; email: string }[] };
       admin_add_admin: { Args: { _email: string }; Returns: undefined };
       admin_remove_admin: { Args: { _user_id: string }; Returns: undefined };
