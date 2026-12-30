@@ -1,4 +1,5 @@
 import { FavouriteButton } from "@/components/site/FavouriteButton";
+import { ViewingButton } from "@/components/site/Viewings";
 import { ReportButton } from "@/components/site/ReportButton";
 import { useState } from "react";
 
@@ -82,6 +83,7 @@ export function FeaturedProperties({
               >
                 Contact on WhatsApp
               </a>
+              <ViewingButton listingId={item.id} />
               <FavouriteButton listingId={item.id} />
               <ReportButton listingId={item.id} />
             </ListingCard>
