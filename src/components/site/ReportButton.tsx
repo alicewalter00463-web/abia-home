@@ -17,7 +17,7 @@ export function ReportButton({ listingId }: { listingId: string }) {
       .insert({ listing_id: listingId, reason, details: details.trim() || null });
     if (error) return setMessage("Could not send the report. Please try again.");
     setOpen(false);
-    return setMessage("Thank you. Your report was sent.");
+    return setMessage("Thank you. If you were signed in, track it under My account > Complaints.");
   }
 
   return (

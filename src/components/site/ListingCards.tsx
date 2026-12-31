@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 
+import { FeeList } from "@/components/site/Fees";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 
 export type Listing = Database["public"]["Tables"]["listings"]["Row"] & { photos: string[] };
 
 const PUBLIC_COLUMNS =
-  "id,title,purpose,category,price,city,area,bedrooms,description,whatsapp,status,created_at";
+  "id,title,purpose,category,price,city,area,bedrooms,description,whatsapp,status,created_at,agency_fee,legal_fee,caution_fee,inspection_fee";
 
 export function useListings(filter: { status?: string; ownerId?: string }) {
   const { status, ownerId } = filter;
@@ -58,6 +59,8 @@ export function ListingCard({ item, children }: { item: Listing; children?: Reac
       )}
       <h3 className="font-semibold">{item.title}</h3>
       <p className="text-lg font-bold text-forest">₦{Number(item.price).toLocaleString()}</p>
+      <p className="text-sm">{item.purpose === "rent" ? "Annual rent" : "Selling price"}</p>
+      <FeeList values={item} />
       <p className="text-sm">
         For {item.purpose} · {item.category} · {item.area}, {item.city}
         {item.bedrooms ? ` · ${item.bedrooms} bed` : ""}

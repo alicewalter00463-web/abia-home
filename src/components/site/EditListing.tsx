@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 
 import { inputClass } from "@/components/site/AuthShell";
+import { FeeInputs, feesFrom } from "@/components/site/Fees";
 import type { Listing } from "@/components/site/ListingCards";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -43,6 +44,7 @@ export function EditListing({ item, userId, onDone }: Props) {
         purpose: text("purpose"),
         category: text("category"),
         price: Number(text("price")),
+        ...feesFrom(data),
         area: text("area"),
         bedrooms: text("bedrooms") ? Number(text("bedrooms")) : null,
         description: text("description"),
@@ -100,6 +102,7 @@ export function EditListing({ item, userId, onDone }: Props) {
         <option value="land">Land</option>
       </select>
       <input name="price" type="number" min="1" aria-label="Price" className={inputClass} defaultValue={item.price} required />
+      <FeeInputs values={item} />
       <input name="area" aria-label="Area" className={inputClass} defaultValue={item.area} required />
       <input aria-label="Private address" placeholder="Full address (kept private)" className={inputClass} value={address} onChange={(e) => setAddress(e.target.value)} required />
       <input name="bedrooms" type="number" min="0" max="20" aria-label="Bedrooms" placeholder="Bedrooms" className={inputClass} defaultValue={item.bedrooms ?? ""} />
