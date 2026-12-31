@@ -26,9 +26,14 @@ export type Database = {
       listing_reports: Table<{ id: string; listing_id: string; reason: string; details: string | null; status: string; reporter_id: string | null; admin_note: string | null; created_at: string }>;
       favourites: Table<{ user_id: string; listing_id: string }>;
       viewing_requests: Table<{ id: string; listing_id: string; listing_title: string; tenant_id: string; name: string; phone: string; preferred_at: string; status: string; reply: string | null }>;
+      listing_history: Table<{ id: number; listing_id: string; to_status: string; reason: string | null; created_at: string }>;
     };
     Views: Record<never, never>;
     Functions: {
+      close_listing: { Args: { _id: string }; Returns: undefined };
+      renew_listing: { Args: { _id: string }; Returns: undefined };
+      admin_remove_listing: { Args: { _id: string; _category: string; _reason: string }; Returns: undefined };
+      admin_set_user_suspension: { Args: { _target_user_id: string; _suspended: boolean; _reason: string }; Returns: undefined };
       respond_viewing: { Args: { _id: string; _accept: boolean; _reply?: string }; Returns: undefined };
       cancel_viewing: { Args: { _id: string }; Returns: undefined };
       admin_list_admins: { Args: Record<never, never>; Returns: { user_id: string; email: string }[] };
