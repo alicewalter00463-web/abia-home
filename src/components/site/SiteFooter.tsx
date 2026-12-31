@@ -57,6 +57,7 @@ export function SiteFooter() {
           <p>© {new Date().getFullYear()} AbiaHome. All rights reserved.</p>
           <p>Always inspect a property before you make any payment.</p>
           <a href={`${import.meta.env.BASE_URL}privacy`} className="underline">Privacy notice</a>
+          <a href={`${import.meta.env.BASE_URL}terms`} className="ml-4 underline">Terms of Use</a>
         </div>
       </div>
     </footer>
