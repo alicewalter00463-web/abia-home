@@ -1,7 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { AuthShell } from "@/components/site/AuthShell";
-import { CONTACT } from "@/components/site/nav-links";
+import { LegalPage } from "@/components/site/LegalPage";
+
+const SECTIONS = [
+  ["Who we are", "AbiaHome is operated by Platinium Cohort 1, Umuahia, Abia State, Nigeria."],
+  ["What we collect", "Account: name, email address and password (stored hashed). Listings: details, price, fees, full address, photos and WhatsApp number. Access requests, viewing requests (name, phone number, preferred time and reply), complaints, saved properties, and records of listing changes, removals, suspensions and administrator decisions. Our providers may log your IP address, browser type and time of access. Please do not send identity numbers or bank details. We process uploaded photos to remove hidden location data."],
+  ["Why we use it", "To run your account, publish listings, arrange viewings and send related emails (to perform our agreement with you). To review listings, handle complaints, prevent fraud and keep history and security records (our legitimate interest in a safe marketplace, and legal duties)."],
+  ["Who can see it", "The public sees approved listings, photos, prices, fees, area and WhatsApp number. Whoever listed a property sees your viewing request. Administrators see accounts, listings including the full address, access requests, complaints and history. We share information with authorities where the law requires. We do not sell it."],
+  ["Services we use", "Supabase (database, photos and sign-in), GitHub (website hosting) and Google (Gmail emails and website fonts). WhatsApp applies its own terms when you use it. These providers may process information outside Nigeria."],
+  ["On your device", "Your browser stores your sign-in session and light or dark mode choice. We do not use advertising trackers."],
+  ["How long we keep it", "We keep account and listing information while your account is open. Rented, sold, expired and removed listings stay in our history. We keep complaint, decision and security records as long as needed for disputes, fraud prevention or legal duties. You may ask us to delete your account, and we will say if anything must be kept and why."],
+  ["Your rights", "Under the Nigeria Data Protection Act 2023 you may ask to see, copy, correct, delete or move your information, restrict or object to its use, or withdraw consent where we rely on it. Email us to do this. You may also complain to the Nigeria Data Protection Commission."],
+  ["Security and age", "Access controls limit what each role can see, but no online service is completely secure. AbiaHome is for people aged 18 and over."],
+  ["Changes", "We will post updates here with a new date and tell you about important changes."],
+] as const;
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({ meta: [{ title: "Privacy notice | AbiaHome" }] }),
@@ -9,24 +21,5 @@ export const Route = createFileRoute("/privacy")({
 });
 
 function Privacy() {
-  return (
-    <AuthShell title="Privacy notice">
-      <p className="text-sm text-muted-foreground">Last updated 29 December 2026</p>
-      <h2 className="font-display text-xl font-semibold">What we collect</h2>
-      <p>Your name, email address and password when you create an account (the password is stored in protected, hashed form). If you list a property: its details, photos, address and WhatsApp number. If you request a viewing: your name, phone number and preferred time, which are shared with whoever listed the property. If you report a property: the reason and any details you type.</p>
-      <h2 className="font-display text-xl font-semibold">Why we use it</h2>
-      <p>To run your account, review and show property listings, check reports and keep the marketplace safe.</p>
-      <h2 className="font-display text-xl font-semibold">What others can see</h2>
-      <p>Approved listings, their photos and the WhatsApp number are public. The full address is visible only to the person who listed it and AbiaHome administrators. Do not put private information in the description or photos.</p>
-      <h2 className="font-display text-xl font-semibold">Services we use</h2>
-      <p>Supabase stores account and listing data, GitHub hosts the website, Gmail sends account emails and Google Fonts supplies the typefaces. These services may process data outside Nigeria. Your browser keeps your sign-in session on your device.</p>
-      <h2 className="font-display text-xl font-semibold">How long we keep it</h2>
-      <p>We keep account and listing records while your account is open or as needed to handle reports and disputes.</p>
-      <h2 className="font-display text-xl font-semibold">Your choices</h2>
-      <p>You can ask to see, correct or delete your information, or object to how it is used, by emailing us. You may also complain to the Nigeria Data Protection Commission.</p>
-      <p>
-        Contact: <a className="underline" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-      </p>
-    </AuthShell>
-  );
+  return <LegalPage title="Privacy notice" sections={SECTIONS} />;
 }
