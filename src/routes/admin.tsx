@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { AuthShell, inputClass } from "@/components/site/AuthShell";
 import { ListingReview } from "@/components/site/ListingReview";
 import { ReportReview } from "@/components/site/ReportReview";
+import { HistoryPanel } from "@/components/site/HistoryPanel";
 import { AdminList } from "@/components/site/AdminList";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -35,7 +36,7 @@ function AdminPage() {
   return <Dashboard />;
 }
 
-const TABS = ["Overview", "Requests", "Properties", "Reports", "Admins"] as const;
+const TABS = ["Overview", "Requests", "Properties", "Reports", "History", "Admins"] as const;
 type Tab = (typeof TABS)[number];
 
 function Dashboard() {
@@ -68,6 +69,7 @@ function Dashboard() {
         {tab === "Requests" && <Requests />}
         {tab === "Properties" && <ListingReview />}
         {tab === "Reports" && <ReportReview />}
+        {tab === "History" && <HistoryPanel />}
         {tab === "Admins" && <AdminList />}
       </main>
     </div>

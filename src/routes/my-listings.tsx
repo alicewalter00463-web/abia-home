@@ -86,6 +86,12 @@ function Mine({ userId }: { userId: string }) {
     return load();
   }
 
+  async function change(fn: "close_listing" | "renew_listing", id: string) {
+    const { error } = await supabase.rpc(fn, { _id: id });
+    setMessage(error ? error.message : "Updated.");
+    await load();
+  }
+
   async function unavailable(id: string) {
     const { error } = await supabase.rpc("mark_listing_unavailable", { _id: id });
     setMessage(error ? error.message : "Marked unavailable.");
@@ -167,7 +173,17 @@ function Mine({ userId }: { userId: string }) {
             Status: {item.status}
             {item.rejection_reason ? ` (${item.rejection_reason})` : ""}
           </p>
-          {item.status !== "unavailable" && (
+          {(item.status === "approved" || item.status === "unavailable") && (
+            <Button variant="outline-forest" className="w-full" onClick={() => change("close_listing", item.id)}>
+              {item.purpose === "sale" ? "Mark sold" : "Mark rented"}
+            </Button>
+          )}
+          {(item.status === "expired" || item.status === "unavailable") && (
+            <Button variant="outline-forest" className="w-full" onClick={() => change("renew_listing", item.id)}>
+              Send for approval again
+            </Button>
+          )}
+          {(item.status === "approved" || item.status === "pending") && (
             <Button variant="outline-forest" className="w-full" onClick={() => unavailable(item.id)}>
               Mark unavailable
             </Button>
