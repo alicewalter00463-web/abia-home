@@ -83,7 +83,7 @@ function Overview({ onOpen }: { onOpen: (tab: Tab) => void }) {
     Promise.all([
       supabase.from("role_requests").select("*", count).eq("status", "pending"),
       supabase.from("listings").select("*", count).eq("status", "pending"),
-      supabase.from("listing_reports").select("*", count).eq("status", "open"),
+      supabase.from("listing_reports").select("*", count).in("status", ["received", "investigating", "escalated"]),
       supabase.from("listings").select("*", count).eq("status", "approved"),
       supabase.from("profiles").select("*", count),
       supabase.from("user_roles").select("*", count).eq("role", "admin"),

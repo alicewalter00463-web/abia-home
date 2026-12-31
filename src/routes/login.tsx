@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 
 import { FavouriteButton } from "@/components/site/FavouriteButton";
 import { ListingCard, useListings } from "@/components/site/ListingCards";
+import { MyReports } from "@/components/site/ReportReview";
 import { ViewingList } from "@/components/site/Viewings";
 import { AuthShell, inputClass } from "@/components/site/AuthShell";
 import { Button } from "@/components/ui/button";
@@ -188,6 +189,7 @@ function Account({ userId, email }: { userId: string; email: string | undefined 
           </>
         )}
         {tab === "Saved" && <Saved />}
+        {tab === "Complaints" && <MyReports userId={userId} />}
         {tab === "Viewings" && (
           <>
             <h2 className="font-display text-xl font-semibold">Requests for your properties</h2>
@@ -202,7 +204,7 @@ function Account({ userId, email }: { userId: string; email: string | undefined 
   );
 }
 
-const TABS = ["Overview", "Saved", "Viewings", "Settings"] as const;
+const TABS = ["Overview", "Saved", "Viewings", "Complaints", "Settings"] as const;
 
 function Saved() {
   const { items, error } = useListings({ status: "approved" });

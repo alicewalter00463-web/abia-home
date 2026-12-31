@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 
 import { EditListing } from "@/components/site/EditListing";
+import { FeeInputs, feesFrom } from "@/components/site/Fees";
 import { ViewingList } from "@/components/site/Viewings";
 import { AuthShell, inputClass } from "@/components/site/AuthShell";
 import { ListingCard, useListings } from "@/components/site/ListingCards";
@@ -51,6 +52,7 @@ function Mine({ userId }: { userId: string }) {
         purpose: text("purpose"),
         category: text("category"),
         price: Number(text("price")),
+        ...feesFrom(data),
         area: text("area"),
         bedrooms: text("bedrooms") ? Number(text("bedrooms")) : null,
         description: text("description"),
@@ -144,7 +146,8 @@ function Mine({ userId }: { userId: string }) {
           <option value="commercial">Shop or commercial</option>
           <option value="land">Land</option>
         </select>
-        <input name="price" type="number" min="1" className={inputClass} placeholder="Price in naira" required />
+        <input name="price" type="number" min="1" className={inputClass} placeholder="Annual rent or selling price (₦)" required />
+        <FeeInputs />
         <input name="area" className={inputClass} placeholder="Area in Umuahia" required />
         <input name="address" className={inputClass} placeholder="Full address (kept private)" required />
         <input name="bedrooms" type="number" min="0" max="20" className={inputClass} placeholder="Bedrooms (optional)" />
