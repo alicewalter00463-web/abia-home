@@ -17,13 +17,13 @@ export type Database = {
       }>;
       listings: Table<{
         id: string; owner_id: string; title: string; purpose: string; category: string;
-        price: number; city: string; area: string; bedrooms: number | null;
+        price: number; agency_fee: number | null; legal_fee: number | null; caution_fee: number | null; inspection_fee: number | null; city: string; area: string; bedrooms: number | null;
         description: string; whatsapp: string; status: string;
         rejection_reason: string | null; created_at: string;
       }>;
       listing_images: Table<{ id: string; listing_id: string; path: string }>;
       listing_private: Table<{ listing_id: string; address: string }>;
-      listing_reports: Table<{ id: string; listing_id: string; reason: string; details: string | null; status: string; created_at: string }>;
+      listing_reports: Table<{ id: string; listing_id: string; reason: string; details: string | null; status: string; reporter_id: string | null; admin_note: string | null; created_at: string }>;
       favourites: Table<{ user_id: string; listing_id: string }>;
       viewing_requests: Table<{ id: string; listing_id: string; listing_title: string; tenant_id: string; name: string; phone: string; preferred_at: string; status: string; reply: string | null }>;
     };
