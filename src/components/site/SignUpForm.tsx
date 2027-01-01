@@ -2,14 +2,15 @@ import { Link } from "@tanstack/react-router";
 import { Handshake, Home, KeyRound } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
+import { Steps } from "@/components/site/Application";
 import { inputClass } from "@/components/site/AuthShell";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 
 const ROLES = [
-  { value: "seeker", icon: Home, title: "I am looking for a home", note: "Active after you confirm your email" },
-  { value: "agent", icon: Handshake, title: "I help people find homes", note: "Approval needed before you can list" },
-  { value: "landlord", icon: KeyRound, title: "I own a property to rent out", note: "Approval needed before you can list" },
+  { value: "seeker", label: "Client", icon: Home, title: "I am looking for a home", note: "Active after email confirmation", text: "Search homes, see move-in costs, save favourites and request viewings.", action: "Continue as Client" },
+  { value: "agent", label: "Agent", icon: Handshake, title: "I help people find homes", note: "Verification required before listings go live", text: "Connect with serious house seekers in your operating area.", action: "Apply as an Agent" },
+  { value: "landlord", label: "Landlord", icon: KeyRound, title: "I own a property to rent out", note: "Ownership verification required", text: "Reach house seekers directly.", action: "Apply as a Landlord" },
 ] as const;
 
 const AREAS = ["Ehimiri", "World Bank Estate", "GRA", "Ubakala", "Other"];
@@ -21,6 +22,8 @@ export function SignUpForm() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const lister = role !== "seeker";
+  const [step, setStep] = useState<1 | 2>(1);
+  const [sent, setSent] = useState("");
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -37,34 +40,68 @@ export function SignUpForm() {
         data: {
           full_name: text("name"),
           ...(lister
-            ? { apply_as: role, phone: `+234${phone}`, business: text("business"), experience: text("experience"), areas: areas.join(", ") }
+            ? { office: text("office"), id_type: text("id_type"), updates: data.get("updates") ? "yes" : "no", apply_as: role, phone: `+234${phone}`, business: text("business"), experience: text("experience"), areas: areas.join(", ") }
             : {}),
         },
       },
     });
     setBusy(false);
-    return setMessage(error ? error.message : "Check your email to confirm your account.");
+    if (error) return setMessage(error.message);
+    return setSent(text("name").split(" ")[0] ?? "");
   }
 
-  return (
-    <form onSubmit={submit} className="space-y-4">
+  if (sent) {
+    return (
+      <div className="space-y-4">
+        {role === "seeker" ? (
+          <h2 className="font-display text-2xl font-semibold">Welcome to AbiaHome, {sent}.</h2>
+        ) : (
+          <Steps role={role} />
+        )}
+        <p className="rounded-xl bg-secondary p-3 text-sm font-semibold">
+          Check your email and confirm your account{lister ? ", then sign in to upload your ID." : "."}
+        </p>
+      </div>
+    );
+  }
+
+  if (step === 1) {
+    return (
       <div className="space-y-3">
-        {ROLES.map(({ value, icon: Icon, title, note }) => (
+        {ROLES.map(({ value, label, icon: Icon, title, note, text }) => (
           <button
             key={value}
             type="button"
             aria-pressed={role === value}
             onClick={() => setRole(value)}
-            className={`flex w-full items-center gap-3 rounded-2xl border-2 p-4 text-left ${role === value ? "border-forest bg-secondary" : "border-border"}`}
+            className={`flex w-full items-start gap-3 rounded-2xl border-2 p-4 text-left ${role === value ? "border-forest bg-secondary" : "border-border"}`}
           >
-            <Icon className="h-8 w-8 shrink-0 text-terracotta" />
-            <span>
-              <span className="block font-semibold">{title}</span>
-              <span className="block text-xs text-muted-foreground">{note}</span>
+            <span className={`rounded-xl p-3 ${role === value ? "bg-forest text-on-dark" : "bg-secondary text-forest"}`}>
+              <Icon className="h-6 w-6" />
             </span>
+            <span className="flex-1 space-y-1">
+              <span className="block text-xs font-bold uppercase text-terracotta">{label}</span>
+              <span className="inline-block rounded-full bg-muted px-2 py-1 text-xs font-semibold">{note}</span>
+              <span className="block text-lg font-bold">{title}</span>
+              <span className="block text-sm text-muted-foreground">{text}</span>
+            </span>
+            <span aria-hidden className="text-xl text-forest">{role === value ? "●" : "○"}</span>
           </button>
         ))}
+        <div className="sticky bottom-0 bg-card py-3">
+          <Button type="button" variant="forest" size="xl" className="w-full" onClick={() => setStep(2)}>
+            {ROLES.find((r) => r.value === role)?.action} →
+          </Button>
+        </div>
       </div>
+    );
+  }
+
+  return (
+    <form onSubmit={submit} className="space-y-4">
+      <button type="button" className="text-sm font-semibold text-forest" onClick={() => setStep(1)}>
+        ← Change account type
+      </button>
       <input name="name" aria-label="Full name" placeholder="Full name" autoComplete="name" className={inputClass} required />
       <input name="email" type="email" aria-label="Email" placeholder="Email address" autoComplete="email" className={inputClass} required />
       <input name="password" type={show ? "text" : "password"} aria-label="Password" placeholder="Create password" autoComplete="new-password" minLength={8} pattern="(?=.*[0-9]).{8,}" title="At least 8 characters with a number" className={inputClass} required />
@@ -105,6 +142,30 @@ export function SignUpForm() {
           </div>
         </>
       )}
+      {lister && (
+        <>
+          <input name="office" aria-label="Office address" placeholder="Office address or usual base in Umuahia" maxLength={200} className={inputClass} required />
+          <label className="block text-sm font-semibold">
+            Government-issued ID type
+            <select name="id_type" className={inputClass}>
+              <option>NIN slip/card</option>
+              <option>Voter's card</option>
+              <option>Driver's licence</option>
+              <option>International passport</option>
+            </select>
+          </label>
+          <p className="text-sm">You upload the ID after confirming your email.</p>
+          <label className="flex items-start gap-2 text-sm">
+            <input type="checkbox" required /> I agree to list only real homes, state all fees upfront, and accept removal if I post a fake listing.
+          </label>
+          <label className="flex items-start gap-2 text-sm">
+            <input type="checkbox" name="updates" /> Send me WhatsApp updates about new homes and inspections
+          </label>
+        </>
+      )}
+      <label className="flex items-start gap-2 text-sm">
+        <input type="checkbox" required /> I agree to the Terms of Use and privacy notice below.
+      </label>
       <p className="text-sm">
         By creating an account you accept our <Link to="/terms" className="underline">Terms of Use</Link> and{" "}
         <Link to="/privacy" className="underline">privacy notice</Link>.
