@@ -30,6 +30,9 @@ export type Database = {
     };
     Views: Record<never, never>;
     Functions: {
+      admin_list_listers: { Args: Record<never, never>; Returns: { user_id: string; email: string; name: string | null; checked_at: string | null }[] };
+      admin_set_identity_check: { Args: { _user_id: string; _checked: boolean }; Returns: undefined };
+      checked_listings: { Args: Record<never, never>; Returns: { listing_id: string; checked_at: string }[] };
       close_listing: { Args: { _id: string }; Returns: undefined };
       renew_listing: { Args: { _id: string }; Returns: undefined };
       admin_remove_listing: { Args: { _id: string; _category: string; _reason: string }; Returns: undefined };
