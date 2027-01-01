@@ -180,6 +180,13 @@ function Requests() {
           <p className="text-sm">
             Wants <span className="capitalize">{r.role}</span> access · {new Date(r.created_at).toLocaleDateString()}
           </p>
+          {r.details && (
+            <dl className="text-sm">
+              {Object.entries(r.details).map(([key, value]) =>
+                value ? <div key={key} className="flex gap-2"><dt className="capitalize">{key}:</dt><dd>{value}</dd></div> : null,
+              )}
+            </dl>
+          )}
           <p className="break-all text-xs text-muted-foreground">Account ID: {r.user_id}</p>
           <input
             className={inputClass}

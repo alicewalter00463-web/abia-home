@@ -5,6 +5,7 @@ import { FavouriteButton } from "@/components/site/FavouriteButton";
 import { ListingCard, useListings } from "@/components/site/ListingCards";
 import { MyReports } from "@/components/site/ReportReview";
 import { ViewingList } from "@/components/site/Viewings";
+import { SignUpForm } from "@/components/site/SignUpForm";
 import { AuthSplit } from "@/components/site/AuthSplit";
 import { AuthShell, inputClass } from "@/components/site/AuthShell";
 import { Button } from "@/components/ui/button";
@@ -63,6 +64,17 @@ function SignIn() {
   function change(next: Mode) {
     setMode(next);
     setMessage("");
+  }
+
+  if (mode === "signup") {
+    return (
+      <AuthSplit title="Create account">
+        <SignUpForm />
+        <button type="button" className="text-sm font-semibold text-forest" onClick={() => change("signin")}>
+          I already have an account
+        </button>
+      </AuthSplit>
+    );
   }
 
   const title = { signin: "Sign in", signup: "Create account", forgot: "Reset password" }[mode];
