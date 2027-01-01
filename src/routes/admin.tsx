@@ -7,6 +7,7 @@ import { ListingReview } from "@/components/site/ListingReview";
 import { ReportReview } from "@/components/site/ReportReview";
 import { IdentityPanel } from "@/components/site/IdentityPanel";
 import { HistoryPanel } from "@/components/site/HistoryPanel";
+import { deleteId, IdView } from "@/components/site/Application";
 import { AdminList } from "@/components/site/AdminList";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -165,6 +166,7 @@ function Requests() {
       _approve: approve,
       ...(reason ? { _reason: reason } : {}),
     });
+    if (!error) await deleteId(items?.find((r) => r.id === id)?.user_id ?? "");
     setMessage(error ? error.message : approve ? "Approved." : "Rejected.");
     return load();
   }
@@ -187,6 +189,7 @@ function Requests() {
               )}
             </dl>
           )}
+          <IdView userId={r.user_id} />
           <p className="break-all text-xs text-muted-foreground">Account ID: {r.user_id}</p>
           <input
             className={inputClass}

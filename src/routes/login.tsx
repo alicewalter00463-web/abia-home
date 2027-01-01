@@ -5,6 +5,7 @@ import { FavouriteButton } from "@/components/site/FavouriteButton";
 import { ListingCard, useListings } from "@/components/site/ListingCards";
 import { MyReports } from "@/components/site/ReportReview";
 import { ViewingList } from "@/components/site/Viewings";
+import { IdUpload, Steps } from "@/components/site/Application";
 import { SignUpForm } from "@/components/site/SignUpForm";
 import { AuthSplit } from "@/components/site/AuthSplit";
 import { AuthShell, inputClass } from "@/components/site/AuthShell";
@@ -190,6 +191,10 @@ function Account({ userId, email }: { userId: string; email: string | undefined 
         {message && <p role="status" className="text-sm">{message}</p>}
         {tab === "Overview" && (
           <>
+            {requests
+              .filter((r) => r.status === "pending" && (r.role === "agent" || r.role === "landlord"))
+              .map((r) => <Steps key={r.id} role={r.role as "agent" | "landlord"} />)}
+            {requests.some((r) => r.status === "pending") && <IdUpload userId={userId} />}
             <h2 className="font-display text-xl font-semibold">List property as</h2>
             <div className="flex gap-2">
               {ROLES.map((role) => (
