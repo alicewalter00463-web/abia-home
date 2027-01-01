@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 
+import { Faq } from "@/components/home/Faq";
 import { CallToAction } from "@/components/home/CallToAction";
 import { Categories } from "@/components/home/Categories";
 import { FeaturedProperties } from "@/components/home/FeaturedProperties";
@@ -65,6 +66,7 @@ function Index() {
         <FeaturedProperties filters={filters} onClear={clear} />
         <HowItWorks />
         <TrustSection />
+        <Faq />
         <CallToAction />
       </main>
       <SiteFooter />

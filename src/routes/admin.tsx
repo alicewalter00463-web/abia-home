@@ -1,9 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Building2, Flag, Home, ShieldCheck, UserPlus, Users } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 
 import { AuthShell, inputClass } from "@/components/site/AuthShell";
 import { ListingReview } from "@/components/site/ListingReview";
 import { ReportReview } from "@/components/site/ReportReview";
+import { IdentityPanel } from "@/components/site/IdentityPanel";
 import { HistoryPanel } from "@/components/site/HistoryPanel";
 import { AdminList } from "@/components/site/AdminList";
 import { Button } from "@/components/ui/button";
@@ -36,7 +38,7 @@ function AdminPage() {
   return <Dashboard />;
 }
 
-const TABS = ["Overview", "Requests", "Properties", "Reports", "History", "Admins"] as const;
+const TABS = ["Overview", "Requests", "Properties", "Reports", "History", "Identity", "Admins"] as const;
 type Tab = (typeof TABS)[number];
 
 function Dashboard() {
@@ -70,6 +72,7 @@ function Dashboard() {
         {tab === "Properties" && <ListingReview />}
         {tab === "Reports" && <ReportReview />}
         {tab === "History" && <HistoryPanel />}
+        {tab === "Identity" && <IdentityPanel />}
         {tab === "Admins" && <AdminList />}
       </main>
     </div>
@@ -77,6 +80,8 @@ function Dashboard() {
 }
 
 const count = { count: "exact", head: true } as const;
+
+const ICONS = [UserPlus, Building2, Flag, Home, Users, ShieldCheck];
 
 function Overview({ onOpen }: { onOpen: (tab: Tab) => void }) {
   const [totals, setTotals] = useState<(number | null)[]>();
@@ -105,18 +110,22 @@ function Overview({ onOpen }: { onOpen: (tab: Tab) => void }) {
     <>
       <h1 className="font-display text-3xl font-semibold">Platform overview</h1>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-        {cards.map(([label, target], i) => (
+        {cards.map(([label, target], i) => {
+          const Icon = ICONS[i]!;
+          return (
           <button
             key={label}
             type="button"
             disabled={!target}
             onClick={() => target && onOpen(target)}
-            className="rounded-2xl border border-border bg-card p-4 text-left"
+            className="rounded-2xl border border-border border-t-4 border-t-terracotta bg-card p-4 text-left shadow-md"
           >
+            <Icon className="mb-2 h-7 w-7 text-terracotta" />
             <span className="block text-3xl font-bold text-forest">{totals ? (totals[i] ?? "–") : "…"}</span>
             <span className="block text-sm">{label}</span>
           </button>
-        ))}
+          );
+        })}
       </div>
     </>
   );

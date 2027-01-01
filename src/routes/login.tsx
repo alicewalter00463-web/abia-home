@@ -5,6 +5,7 @@ import { FavouriteButton } from "@/components/site/FavouriteButton";
 import { ListingCard, useListings } from "@/components/site/ListingCards";
 import { MyReports } from "@/components/site/ReportReview";
 import { ViewingList } from "@/components/site/Viewings";
+import { AuthSplit } from "@/components/site/AuthSplit";
 import { AuthShell, inputClass } from "@/components/site/AuthShell";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -30,6 +31,7 @@ function SignIn() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [show, setShow] = useState(false);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -66,7 +68,7 @@ function SignIn() {
   const title = { signin: "Sign in", signup: "Create account", forgot: "Reset password" }[mode];
 
   return (
-    <AuthShell title={title}>
+    <AuthSplit title={title}>
       <form onSubmit={submit} className="space-y-4">
         {mode === "signup" && (
           <label className="block text-sm font-semibold">
@@ -83,7 +85,7 @@ function SignIn() {
             Password
             <input
               className={inputClass}
-              type="password"
+              type={show ? "text" : "password"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               autoComplete={mode === "signup" ? "new-password" : "current-password"}
@@ -97,6 +99,12 @@ function SignIn() {
             By creating an account you accept our <Link to="/terms" className="underline">Terms of Use</Link> and <Link to="/privacy" className="underline">privacy notice</Link>.
           </p>
         )}
+        {mode !== "forgot" && (
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} />
+            Show password
+          </label>
+        )}
         <Button type="submit" variant="forest" size="xl" className="w-full" disabled={busy}>
           {busy ? "Please wait…" : title}
         </Button>
@@ -107,7 +115,7 @@ function SignIn() {
         {mode !== "signup" && <button type="button" onClick={() => change("signup")}>Create an account</button>}
         {mode === "signin" && <button type="button" onClick={() => change("forgot")}>Forgot password?</button>}
       </div>
-    </AuthShell>
+    </AuthSplit>
   );
 }
 
