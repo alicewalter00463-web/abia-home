@@ -8,6 +8,7 @@ export type Database = {
       profiles: Table<{ id: string; display_name: string | null; is_suspended: boolean }>;
       user_roles: Table<{ id: string; user_id: string; role: AppRole }>;
       role_requests: Table<{
+        details: Record<string, string> | null;
         id: string;
         user_id: string;
         role: AppRole;
