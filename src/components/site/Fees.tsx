@@ -36,7 +36,12 @@ export function FeeInputs({ values }: { values?: Fees }) {
   );
 }
 
-export function FeeList({ values }: { values: Fees }) {
+export function FeeList({ values, price }: { values: Fees; price?: number }) {
+  // A total is shown only when the fees that make it up have been disclosed.
+  const total =
+    price != null && values.agency_fee != null && values.legal_fee != null
+      ? Number(price) + Number(values.agency_fee) + Number(values.legal_fee) + Number(values.caution_fee ?? 0)
+      : null;
   return (
     <dl className="text-sm">
       {FEES.map((f) => {
@@ -51,6 +56,12 @@ export function FeeList({ values }: { values: Fees }) {
           </div>
         );
       })}
+      {total != null && (
+        <div className="mt-2 flex justify-between gap-2 rounded-xl bg-secondary p-2 font-bold">
+          <dt>Total move-in cost</dt>
+          <dd>₦{total.toLocaleString()}</dd>
+        </div>
+      )}
     </dl>
   );
 }

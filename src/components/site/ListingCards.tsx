@@ -4,7 +4,7 @@ import { FeeList } from "@/components/site/Fees";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 
-export type Listing = Database["public"]["Tables"]["listings"]["Row"] & { photos: string[] };
+export type Listing = Database["public"]["Tables"]["listings"]["Row"] & { photos: string[]; checkedAt?: string | undefined };
 
 const PUBLIC_COLUMNS =
   "id,title,purpose,category,price,city,area,bedrooms,description,whatsapp,status,created_at,agency_fee,legal_fee,caution_fee,inspection_fee";
@@ -32,9 +32,12 @@ export function useListings(filter: { status?: string; ownerId?: string }) {
       ? await supabase.storage.from("listing-photos").createSignedUrls(images.map((i) => i.path), 3600)
       : undefined;
     const urls = new Map(signed?.data?.map((s) => [s.path, s.signedUrl]));
+    const { data: checks } = await supabase.rpc("checked_listings");
+    const checked = new Map(checks?.map((k) => [k.listing_id, k.checked_at]));
     return setItems(
       rows.map((r) => ({
         ...r,
+        checkedAt: checked.get(r.id),
         photos: (images ?? []).filter((i) => i.listing_id === r.id).flatMap((i) => urls.get(i.path) ?? []),
       })),
     );
@@ -58,9 +61,14 @@ export function ListingCard({ item, children }: { item: Listing; children?: Reac
         </div>
       )}
       <h3 className="font-semibold">{item.title}</h3>
+      {item.checkedAt && (
+        <p className="text-sm font-semibold text-forest">
+          ✓ Identity checked {new Date(item.checkedAt).toLocaleDateString()} (not proof of ownership)
+        </p>
+      )}
       <p className="text-lg font-bold text-forest">₦{Number(item.price).toLocaleString()}</p>
       <p className="text-sm">{item.purpose === "rent" ? "Annual rent" : "Selling price"}</p>
-      <FeeList values={item} />
+      <FeeList values={item} price={item.price} />
       <p className="text-sm">
         For {item.purpose} · {item.category} · {item.area}, {item.city}
         {item.bedrooms ? ` · ${item.bedrooms} bed` : ""}
